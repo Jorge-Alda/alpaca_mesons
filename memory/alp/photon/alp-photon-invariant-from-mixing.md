@@ -104,7 +104,7 @@ $$
 Hence
 
 $$
-\boxed{c_\gamma^{\rm inv}
+\boxed{c_{\gamma A}
 =c_\gamma+2N_c\operatorname{tr}(Q^2c_q^A)}.
 $$
 
@@ -159,7 +159,7 @@ Adding the explicit contact term yields
 $$
 \boxed{
 C_{a\gamma\gamma}(m_a)
-=c_\gamma^{\rm inv}
+=c_{\gamma A}
 +2N_c\operatorname{tr}[Q^2\mathbb M_a^{-1}(C)]
 =c_\gamma+2N_c\operatorname{tr}\!\left[
 Q^2(c_q^A+\mathbb M_a^{-1}(C))\right]}.
@@ -204,7 +204,7 @@ For $N_c=3$ and
 $Q=\operatorname{diag}(2/3,-1/3,-1/3)$,
 
 $$
-c_\gamma^{\rm inv}=c_\gamma+\frac83(c_q^A)_{uu}
+c_{\gamma A}=c_\gamma+\frac83(c_q^A)_{uu}
 +\frac23(c_q^A)_{dd}+\frac23(c_q^A)_{ss},
 $$
 

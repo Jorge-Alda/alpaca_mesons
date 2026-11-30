@@ -10,6 +10,7 @@ provenance: assumption
 # Shared ALP decay records
 
 - [chi-minus-meson-source-convention.md](chi-minus-meson-source-convention.md) — Appendix A derivation of the outgoing-meson $i\chi_-$ source sign.
+- [lo-meson-axial-decay-constants.md](lo-meson-axial-decay-constants.md) — derivation of the leading-order axial-current decay constants for normalized meson generators and neutral mixing.
 - [finite-alp-meson-mixing.md](finite-alp-meson-mixing.md) — Exact quadratic mixing, pole eigenvectors and coherent one-ALP amplitudes without expanding in $f_\pi/f_a$.
 - [higher-order-alp-quark-bilinears.md](higher-order-alp-quark-bilinears.md) — Higher-order derivatives of the leading mass and kinetic-current sources under finite chiral transformations.
 - [alp-shift-symmetric-quark-eft-operators.md](alp-shift-symmetric-quark-eft-operators.md) — Partonic quark-bilinear generators at fixed ALP insertion number and canonical dimension.

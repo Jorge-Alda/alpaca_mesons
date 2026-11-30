@@ -47,19 +47,34 @@ The method SHALL state the helicity selection rule $\sum_i\lambda_i=0$ for leadi
 - **THEN** the leading-power amplitude is classified as allowed or forbidden by the rule, and any nonzero estimate is labelled as power-suppressed
 
 ### Requirement: Inherited selection rules
-The pQCD amplitude SHALL vanish for exactly the channels and polarization/flavour structures for which the corresponding ChPT amplitude vanishes by charge, parity, $C$, $G$-parity, isospin, strangeness and flavour-symmetry arguments, and SHALL carry the same flavour dependence on $c_{GA}$, $c_q^{AP}$ and $c_q^{VS}$ where the symmetry fixes it.
+The pQCD amplitude SHALL vanish for exactly the channels and polarization/flavour structures for which the corresponding ChPT amplitude vanishes by charge, parity, $C$ and strangeness, and SHALL carry the same flavour dependence on $c_{GA}$, $c_q^{AP}$ and $c_q^{VS}$ where these exact symmetries fix it. Isospin and $G$-parity SHALL NOT be assumed to be exact: the corresponding zeros SHALL hold only in the limit $m_d-m_u\to0$ without $\pi^0$–$\eta$–$\eta'$ mixing, and the amplitude SHALL be given with its isospin-breaking terms.
 
-#### Scenario: Channel forbidden at low energy by a symmetry
-- **WHEN** a final state is forbidden in the ChPT amplitude by a symmetry
+#### Scenario: Channel forbidden by an exact symmetry
+- **WHEN** a final state is forbidden by charge, parity, $C$ or strangeness
 - **THEN** the pQCD hard-scattering sum over diagrams and the flavour projection of the distribution amplitudes give zero for that state, verified symbolically
+
+#### Scenario: Channel forbidden only in the isospin limit
+- **WHEN** a final state is forbidden by isospin or $G$-parity (for example $a\to3\pi$ through $c_{GA}$)
+- **THEN** the amplitude is nonzero for $m_u\neq m_d$ and vanishes in the limit $m_d-m_u\to0$ without mixing, verified symbolically, and its size is stated
 
 #### Scenario: Flavour structure
 - **WHEN** a channel is allowed
 - **THEN** the pQCD amplitude is decomposed onto the same flavour invariants as the ChPT amplitude, and the coefficients that differ between the two descriptions are listed
 
+### Requirement: Isospin breaking by construction
+The method SHALL NOT assume isospin symmetry. It SHALL keep $m_u\neq m_d$, flavour-dependent distribution amplitudes for each meson (including odd Gegenbauer moments for $\pi^\pm$ and $\pi^0$) and $\pi^0$–$\eta$–$\eta'$ mixing as inputs, each with a source or an explicit label as a conjecture. A conjectured input SHALL NOT enter a central value.
+
+#### Scenario: Sourced input
+- **WHEN** an isospin-breaking parameter is used in a central value
+- **THEN** the record cites its BibTeX key and the script states its value, units and renormalization scale
+
+#### Scenario: Input without a source
+- **WHEN** no source exists for an isospin-breaking parameter
+- **THEN** the parameter is labelled as a conjecture, is varied only in the uncertainty budget, and is listed in the record
+
 ### Requirement: Documented assumptions and failure regions
-The method SHALL record each approximation (leading twist, lowest order in $\alpha_s$, neglected hadron masses, asymptotic or Gegenbauer-truncated distribution amplitudes) and the kinematic regions where the factorized description fails.
+The method SHALL record each approximation (leading twist, lowest order in $\alpha_s$, neglected hadron masses, asymptotic or Gegenbauer-truncated distribution amplitudes) and the kinematic regions where the factorized description fails. Isospin symmetry SHALL NOT appear among the assumptions.
 
 #### Scenario: Soft sub-system
 - **WHEN** two final hadrons have small invariant mass relative to $m_a$
-- **THEN** the amplitude in that region is flagged as outside the pQCD description and assigned to the ChPT/resonance side of the matching
+- **THEN** the amplitude in that region is flagged as outside the collinear pQCD description and is given by the two-meson description with a sourced timelike form factor, as specified in the widths capability

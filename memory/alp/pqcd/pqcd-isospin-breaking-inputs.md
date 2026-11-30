@@ -1,0 +1,71 @@
+---
+title: Isospin-breaking inputs for the pQCD distribution amplitudes and which of them have no source
+status: literature
+created: 2026-11-29
+updated: 2026-11-29
+bibtex_keys: [FlavourLatticeAveragingGroupFLAG:2024oxs, Leutwyler:1996qg, Leutwyler:1997yr, Gan:2020aco, Feldmann:1998vh, Escribano:2005qq, Kroll:2005sd, Ottnad:2017bjt, Bali:2021qem, Ball:2006wn, Khodjamirian:2004ga, RQCD:2019osh]
+provenance: literature
+---
+
+Isospin symmetry ($m_u=m_d$, no electromagnetism) is not assumed in the pQCD estimate. This record lists the sourced inputs that break it, with value, scale and key, and then lists the inputs for which no source was found. Conventions for the distribution amplitude (DA), $\xi=2x-1$ and the Gegenbauer coefficients $a_n$ are those of [pqcd-meson-da-definition-and-normalization.md](pqcd-meson-da-definition-and-normalization.md). The sourced statements are in the extracts linked in the last column; nothing below is derived here except where marked "arithmetic" or "conjecture".
+
+# Sourced inputs
+
+| Input | Value | Scale or order | Key and extract |
+|---|---|---|---|
+| $m_u$ | $2.14(8)$ MeV ($N_f=2+1+1$); $2.27(9)$ MeV ($N_f=2+1$) | $\overline{\rm MS}$, $\mu=2$ GeV | [@FlavourLatticeAveragingGroupFLAG:2024oxs], [extract](../../extracts/FlavourLatticeAveragingGroupFLAG:2024oxs/light-quark-masses-msbar-2gev.md) |
+| $m_d$ | $4.70(5)$ MeV ($N_f=2+1+1$); $4.67(9)$ MeV ($N_f=2+1$) | $\overline{\rm MS}$, $\mu=2$ GeV | same |
+| $m_u/m_d$ | $0.465(24)$ ($N_f=2+1+1$); $0.485(19)$ ($N_f=2+1$) | scale independent | same |
+| $m_{ud}=\tfrac12(m_u+m_d)$ | $3.427(51)$ MeV; $3.387(39)$ MeV | $\overline{\rm MS}$, $\mu=2$ GeV | same |
+| $m_s$ | $93.46(58)$ MeV; $92.4(1.0)$ MeV | $\overline{\rm MS}$, $\mu=2$ GeV | same |
+| $M_u^{\rm RGI}$, $M_d^{\rm RGI}$ | $2.97(11)(3)$ MeV, $6.53(7)(8)$ MeV ($N_f=2+1+1$) | renormalization-group invariant, for conversion to other scales | same |
+| $m_u/m_d$, $m_s/m_d$ (older) | $0.553(43)$, $18.9(0.8)$ | scale independent, 1996 chiral perturbation theory | [@Leutwyler:1996qg], [extract](../../extracts/Leutwyler:1996qg/light-quark-mass-ratios.md) |
+| $\pi^0$-$\eta$ mixing angle $\epsilon_0$ | $\epsilon_0=\dfrac{\sqrt3(m_d-m_u)}{4(m_s-\hat m)}\approx0.012$ (Gan) or $0.011$ (Kroll), $\hat m=\tfrac12(m_u+m_d)$ | leading order in chiral perturbation theory; linear in $\epsilon$; $\eta$-$\eta'$ mixing ignored | [@Gan:2020aco], [extract](../../extracts/Gan:2020aco/pi0-eta-etaprime-mixing-leading-order.md); [@Kroll:2005sd] |
+| $\pi^0$-$\eta$, $\pi^0$-$\eta'$ angles $\hat\epsilon,\hat\epsilon'$ | $\hat\epsilon=0.017\pm0.002$, $\hat\epsilon'=0.004\pm0.001$ ($z=0$); $\hat\epsilon=\sqrt3\cos\phi\,\epsilon_0$ | quark-flavour mixing scheme, from meson masses with electromagnetic kaon-mass correction $(-2.4\pm0.7)\cdot10^{-3}$ GeV$^2$, first order in $\epsilon,\epsilon'$; $\eta$-$\eta'$ mixing kept | [@Kroll:2005sd], [extract](../../extracts/Kroll:2005sd/pi0-eta-etaprime-mixing-values.md) |
+| $\epsilon$ at next-to-leading order, large $N_c$ | $\hat\epsilon\simeq0.014$-$0.016$ | next-to-leading-order chiral perturbation theory at large $N_c$; value quoted by the source from a paper not retrieved | [@Kroll:2005sd] (same extract) |
+| $\epsilon$ from $\eta\to3\pi$, $\pi^\pm d\to NN\eta$, $\eta'\to3\pi^0$ | $0.014\pm0.001$; $0.026\pm0.007$; $0.021\pm0.002$ | next-to-leading-order chiral perturbation theory without explicit $\eta'$; model with no $\eta'$; PCAC estimate | [@Kroll:2005sd] (same extract) |
+| Decay-constant asymmetry $z=(f_u-f_d)/(f_u+f_d)$ | $\lvert z\rvert\lesssim0.015$ | phenomenological bound from the three $\epsilon$ values above; changes $\epsilon$ appreciably | [@Kroll:2005sd] |
+| $\eta$-$\eta'$ angle, octet-singlet basis, leading order, general | $\tan\vartheta=-\dfrac{\sqrt8(M_K^2-M_\pi^2)}{3(M_{\eta'}^2-m_0^2)}$, $m_0^2=\tfrac13(4M_K^2-M_\pi^2)$; $\vartheta=-20^\circ$ with observed masses | leading order, depends on the $\eta'$ mass (anomaly term); the value $\theta_P=\arcsin(-1/3)\approx-19.5^\circ$ used in [@Gan:2020aco] is a further approximation, reached when $M_{\eta'}^2=4M_K^2-3M_\pi^2$ (arithmetic) | [@Leutwyler:1997yr], [extract](../../extracts/Leutwyler:1997yr/large-nc-eta-etaprime-mixing-angles.md) |
+| $\eta$-$\eta'$ angles, octet-singlet basis, next to leading order | $\vartheta_8=-20.5^\circ$, $\vartheta_0\simeq-4^\circ$ (no uncertainty given) | next-to-leading order, large $N_c$ chiral perturbation theory | [@Leutwyler:1997yr] (same extract) |
+| Flavour matrices $T_{\pi^0}$, $T_\eta$, $T_{\eta'}$ | diagonal, with $\epsilon$-dependent entries (see the extract) | linear in $\epsilon$, with $\theta_P=\arcsin(-1/3)$ as the additional approximation | [@Gan:2020aco], same extract as above |
+| $\eta$-$\eta'$, quark-flavour basis, phenomenology | $\phi=39.3^\circ\pm1.0^\circ$, $f_q/f_\pi=1.07(2)$, $f_s/f_\pi=1.34(6)$ | single-angle scheme ($\phi_q=\phi_s$), isospin symmetric ($\eta_q$ is the $u\bar u+d\bar d$ state) | [@Feldmann:1998vh], see [pqcd-da-inputs-eta-etaprime.md](pqcd-da-inputs-eta-etaprime.md) |
+| $\eta$-$\eta'$, quark-flavour basis, phenomenology, updated data | $\phi_q=39.9(1.3)^\circ$, $\phi_s=41.4(1.4)^\circ$, $f_q=1.09(3)f_\pi$, $f_s=1.66(6)f_\pi$; octet-singlet $\theta_8=-23.8(1.4)^\circ$, $\theta_0=-2.4(1.9)^\circ$ | two-angle scheme, isospin symmetric | [@Escribano:2005qq], [extract](../../extracts/Escribano:2005qq/eta-etaprime-two-angle-fit.md) |
+| $\eta$-$\eta'$, lattice $N_f=2+1+1$ | $\phi=38.8(2.2)(2.4)^\circ$, $f_l=125(5)(6)$ MeV, $f_s=178(4)(1)$ MeV | single-angle quark-flavour scheme, continuum and physical-point extrapolation, isospin symmetric | [@Ottnad:2017bjt], [extract](../../extracts/Ottnad:2017bjt/eta-etaprime-lattice-quark-flavour-angle.md) |
+| $\eta$-$\eta'$, lattice $N_f=2+1$ | $\theta_8=-25.8(2.3)^\circ$, $\theta_0=-8.1(1.8)^\circ$ (octet-singlet); $\phi_\ell=36.2^{+1.1+1.3}_{-2.0-0.4}{}^\circ$, $\phi_s=37.9^{+1.0+1.4}_{-1.3-0.8}{}^\circ$ | $\mu=2$ GeV (flavour basis), two-angle scheme, isospin symmetric | [@Bali:2021qem], [extract](../../extracts/Bali:2021qem/eta-etaprime-lattice-mixing-angles.md) |
+| Review of the $\eta$-$\eta'$ determinations above | see the extract | as quoted | [@Gan:2020aco], [extract](../../extracts/Gan:2020aco/eta-etaprime-mixing-determinations.md) |
+| $a_1^K$ (SU(3) breaking, $m_s-m_{u,d}$) | $0.06\pm0.03$ ($1$ GeV), $0.05\pm0.02$ ($2$ GeV) | sum rules | [@Ball:2006wn], [extract](../../extracts/Ball:2006wn/g-parity-breaking-and-odd-moments.md) |
+| $a_1^K$ | $0.05\pm0.02$ | $\mu\sim1$ GeV, sum rule with $m_u$ dropped | [@Khodjamirian:2004ga], [extract](../../extracts/Khodjamirian:2004ga/odd-moment-origin-and-a1k.md) |
+| $a_1^K$ | $0.0525^{+31}_{-33}$ | $\overline{\rm MS}$, $2$ GeV, lattice with $m_u=m_d$ | [@RQCD:2019osh], [extract](../../extracts/RQCD:2019osh/isospin-limit-and-odd-moments.md) |
+| $a_1^\pi$ | $0$ | only for $m_u=m_d$ and no electromagnetism ($G$-parity, $C$-parity) | [@Ball:2006wn], [@Khodjamirian:2004ga], [@RQCD:2019osh] |
+| $a_1^{\eta^8}$ | $0$ | only for exact isospin symmetry | [@RQCD:2019osh] |
+
+Remarks on the sourced entries.
+
+- Parametrizations of the mixing matrix. [@Kroll:2005sd] uses a $3\times3$ matrix $U(\phi,\beta,\psi)$ from $(\eta_-,\eta_+,\eta_s)$ to $(\pi^0,\eta,\eta')$, linear in the isospin-breaking parameters, with $\epsilon=\psi+\beta\cos\phi$, $\epsilon'=\beta\sin\phi$ and $\eta_\pm=(\eta_u\pm\eta_d)/\sqrt2$ ([extract](../../extracts/Kroll:2005sd/pi0-eta-etaprime-mixing-matrix-parametrization.md)); its $\eta$-$\eta'$ block is the rotation of [@Feldmann:1998vh] by $\phi$ in the quark-flavour basis, and it is orthogonal only up to $\mathcal O(\lambda^2)$. [@Gan:2020aco] uses the octet-singlet basis $(\pi^0,\eta_8,\eta_0)$ with a rotation by $\theta_P$ and an $\epsilon$ linear in the $\pi^0$-$\eta_8$ mixing. [@Leutwyler:1997yr], [@Escribano:2005qq], [@Bali:2021qem] give decay-constant angles $\theta_8,\theta_0$ (octet-singlet) or $\phi_q,\phi_s$ (quark-flavour), not state-mixing matrices; they coincide with state-mixing angles only in the single-angle scheme. A general orthogonal-matrix parametrization is related to these by the fixed rotation between the octet-singlet and the quark-flavour states (angle $\arctan\sqrt2$, [@Kroll:2005sd]); the conversion with numbers is not done here. The sign of $\epsilon$ relative to the one of [@Gan:2020aco] is not reconciled in [@Kroll:2005sd].
+- Lattice: no lattice determination of the $\pi^0$-$\eta$ or $\pi^0$-$\eta'$ angle was found; the lattice $\eta$-$\eta'$ results are for $m_u=m_d$.
+- $\epsilon_0$: with the $N_f=2+1+1$ masses of [@FlavourLatticeAveragingGroupFLAG:2024oxs] the formula of [@Gan:2020aco] gives $0.0123$ (arithmetic, from $m_u$, $m_d$, $m_s$ at $2$ GeV; the ratio $(m_d-m_u)/(m_s-\hat m)$ is the combination fixed by the meson masses in [@Leutwyler:1996qg]). The source writes $\epsilon$ with opposite signs in two places; the form in the table agrees with its mass formulas and generators. This $\epsilon$ is not the Dashen-theorem parameter of [@FlavourLatticeAveragingGroupFLAG:2024oxs].
+- The $a_1^K$ values are for a kaon with an $s$ quark, with the sign flipped for $\bar K$ ([pqcd-da-inputs-pseudoscalar-kaon.md](pqcd-da-inputs-pseudoscalar-kaon.md)). Each of the three sets is computed with $m_u=m_d$ (the sum rule of [@Khodjamirian:2004ga] drops $m_u$); none gives separate values for $K^+$ and $K^0$.
+- Scale: the masses are at $2$ GeV, while the sum-rule moments are quoted at $1$ GeV and $2$ GeV. Converting the masses to another scale uses the renormalization-group-invariant values in the table; no running formula has been extracted. [@Ball:2006wn] quotes only the isospin average $\overline m_q=5.6\pm1.6$ MeV at $1$ GeV and $4.1\pm1.1$ MeV at $2$ GeV.
+- The stated meaning of the odd moments is that $\langle\xi\rangle=\tfrac35a_1$ is the difference between the momentum fractions of the two quarks [@Khodjamirian:2004ga].
+
+# Inputs with no source (conjectures, kept out of central values)
+
+For each item below no source was found in INSPIRE-HEP searches or in the sources downloaded for this task. Each stays a conjecture. It may be varied in the uncertainty budget (task 4.3 of the change) as an explicitly labelled conjecture, never in the central value.
+
+1. The odd moment $a_1$ of the charged pion DA caused by $m_d\neq m_u$, and any $a_{3}$, $a_5$. Every source consulted states only that it vanishes in the isospin limit [@Ball:2006wn; @Khodjamirian:2004ga; @RQCD:2019osh]. No sum-rule, lattice or light-cone determination of a nonzero value was found.
+2. The odd moments of the neutral pion DA from $m_d\neq m_u$, and from electromagnetism.
+3. The difference between the $a_1$ of $K^+$ and $K^0$ (and of $K^-$, $\bar K^0$), and the dependence of $a_1^K$ on $m_d-m_u$.
+4. The odd moments of $\eta$ and $\eta'$ (quark-flavour or octet-singlet components) and of the gluon DA from $m_d\neq m_u$ or from the mixing.
+5. The numerical odd moments and the differences between the even moments of the $u\bar u$, $d\bar d$ and $s\bar s$ components of $\pi^0$, $\eta$, $\eta'$. The effect of $\pi^0$-$\eta$-$\eta'$ mixing on the flavour content of the mass eigenstates, and so on the weights of the flavour components in their DAs, is a consequence of the mixing for $m_u\neq m_d$ and is not an assumption. [@Gan:2020aco] gives the flavour content of the physical states in the chiral Lagrangian (linear in $\epsilon$) and [@Kroll:2005sd] gives the quark-flavour mixing matrix, with the values in the table. The $\eta$-$\eta'$ inputs in [pqcd-da-inputs-eta-etaprime.md](pqcd-da-inputs-eta-etaprime.md) are isospin symmetric; what has no source is the shape of the flavour components of the DA, not their flavour weights.
+6. The mixing angles beyond first order in $\epsilon$, $\epsilon'$ (the matrix of [@Kroll:2005sd] is orthogonal only up to $\mathcal O(\lambda^2)$), the scale dependence of the angles, a lattice value of $\epsilon$ and $\epsilon'$, and the value of $z$ (only a bound is available). The original next-to-leading-order large-$N_c$ derivation of $\hat\epsilon\simeq0.014$-$0.016$ was not retrieved; the value is taken from [@Kroll:2005sd].
+7. Isospin breaking in the decay constants (for example $f_{\pi^+}$ against $f_{\pi^0}$ and $f_{K^+}$ against $f_{K^0}$) and in the even moments $a_2$; no extract in this repository gives them.
+8. Electromagnetic corrections to any DA.
+9. A numerical size for item 1. A first-order scaling from the kaon, $a_1^{\pi^\pm}\sim a_1^K(m_d-m_u)/(m_s-\hat m)$, would give order $10^{-3}$ with $(m_d-m_u)/(m_s-\hat m)=0.028$ (arithmetic from the table). It assumes a flavour-independent proportionality constant. This is a conjecture, not a literature result.
+
+# Observation on which DAs can carry odd moments (derived in task 2.3)
+
+Resolved: the statement below is derived in [pqcd-alp-flavour-projection.md](pqcd-alp-flavour-projection.md) (Result, item 1; Method, step 1; analytical derivation with script). The odd moments of the flavour-diagonal components of $\pi^0$, $\eta$, $\eta'$ (and $\rho^0$, $\omega$, $\phi$) vanish exactly for any quark masses and with electromagnetism, so items 2 and 4 of the list above are zero rather than unknown; the even shapes of the $u\bar u$ and $d\bar d$ components may still differ (no source). The original wording is kept:
+
+Charge conjugation is a symmetry of QCD and of QED. A flavour-diagonal quark-antiquark current has equal quark and antiquark masses, so its DA is expected to be symmetric under $x\leftrightarrow1-x$ for any $m_u$, $m_d$, $m_s$. If so, $m_d\neq m_u$ would enter the neutral mesons through the mixing (different weights of $u\bar u$ and $d\bar d$, and a strange component) and through different even shapes, and enter the charged mesons through a nonzero odd moment, as for the kaon. This argument is not in any extracted source, which state the symmetric limit only; it must be derived or sourced before use.
+
+Related: [pqcd-da-inputs-pseudoscalar-kaon.md](pqcd-da-inputs-pseudoscalar-kaon.md), [pqcd-da-inputs-eta-etaprime.md](pqcd-da-inputs-eta-etaprime.md), [pqcd-alp-flavour-projection.md](pqcd-alp-flavour-projection.md) (the earlier unsourced replacement $\omega\to[m_q,\omega]$ for the odd DA part has been removed there; odd moments now enter as labelled parameters).

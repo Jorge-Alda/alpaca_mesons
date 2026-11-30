@@ -12,3 +12,4 @@ provenance: literature
 Source-specific literature extracts for BibTeX key `Balkin:2025enj`.
 
 - [vector-data-driven.md](vector-data-driven.md) — modular extract from Balkin:2025enj.
+- [partonic-inclusive-width.md](partonic-inclusive-width.md) — inclusive partonic estimate, quark-loop effects and radiative corrections.
