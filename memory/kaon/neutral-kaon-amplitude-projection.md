@@ -2,7 +2,7 @@
 title: Projection of neutral-kaon flavor amplitudes onto K_S and K_L
 status: mixed
 created: 2026-09-23
-updated: 2026-09-23
+updated: 2026-12-03
 bibtex_keys: [Alda:2026nrd, ParticleDataGroup:2024cfk]
 provenance: analytical-derivation
 ---
@@ -36,6 +36,7 @@ Assumptions and conventions:
   \qquad
   q=\frac{1-\epsilon_K}{\sqrt{2(1+|\epsilon_K|^2)}}.
   $$
+  Here $\epsilon_K$ parametrizes the coefficients in this chosen state-phase convention. It is not by itself a rephasing-invariant decay observable. Comparison with the physical isospin-zero two-pion decay-amplitude ratio also requires the decay amplitudes and their phase convention; direct CP violation must be treated explicitly when relating this ratio to charged or neutral two-pion channels.
 - The formulas describe production amplitudes. A measured channel involving the decay products of an unstable neutral kaon can additionally require coherent $K^0$--$\bar K^0$ propagation, decay amplitudes, detector acceptance, and decay-time cuts.
 
 ## Physical-state projection

@@ -10,6 +10,7 @@ provenance: assumption
 # NLO
 
 - [NLO Lagrangian](lagrangian.md) — Retained NLO Lagrangian in Alda:2026nrd notation and the reduced $V_4=0$ source convention
+- [Pseudoscalar decay constants](pseudoscalar-decay-constants.md) — local and one-loop off-diagonal axial-current contributions with mixing and scale checks
 - [Quadratic NLO Lagrangian](quadratic-lagrangian.md) — Two-meson and meson–ALP terms derived from the NLO basis
 - [Neutral meson matrices](neutral-meson-matrices.md) — NLO kinetic and mass matrices in the $(3,8,0)$ Gell-Mann basis
 - [LSZ invariant split](lsz-invariant-split.md) — Alda:2026nrd quadratic-matrix and LSZ-component notation with the NLO invariant source

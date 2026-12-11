@@ -87,3 +87,5 @@ Each child folder is a source-specific extract collection; see its files for the
 - [Pelaez:2019eqa](Pelaez:2019eqa/INDEX.md) — full Madrid isovector P-wave parameterization with 2024 corrected coefficients for KT phase inputs.
 - [Colangelo:2018mtw](Colangelo:2018mtw/INDEX.md) — updated Roy-equation P-wave phase input fitted to $e^+e^-\to\pi^+\pi^-$ data and its uncertainty/continuation treatment.
 - [DiLuzio:2026poh](DiLuzio:2026poh/INDEX.md) — CP-odd axion–meson mass matrix from a dynamical Peccei–Quinn field and its quark-mass spurion.
+- [MartinCamalich:2020dfe](MartinCamalich:2020dfe/INDEX.md) — chiral QCD-axion contributions to kaon mixing, including the $\alpha_0\propto L_6-L_7$ operator structure and the $\Delta m_K$ and $\epsilon_K$ prescriptions.
+- [Bauer:2021wjo](Bauer:2021wjo/INDEX.md) — chiral representation of derivative ALP quark currents, weak-current spurions, and field-redefinition invariance in $K\to\pi a$.
