@@ -90,6 +90,13 @@ Each child folder is a source-specific extract collection; see its files for the
 ## Exclusive processes in perturbative QCD: factorization, counting and helicity rules
 
 - [Lepage:1980fj](Lepage:1980fj/INDEX.md) — hard-scattering factorization, meson DA normalization and asymptotic form, dimensional counting and helicity rules (scanned preprint).
+- [Anikin:2005ke](Anikin:2005ke/INDEX.md) — $π^0\eta$ generalized distribution amplitude and resonance-based hybrid-production model.
+- [Polyakov:1998ze](Polyakov:1998ze/INDEX.md) — two-pion GDA definition, C/isospin symmetry, Gegenbauer and partial-wave expansion, isovector normalization and scale evolution.
+- [Song:2025zwl](Song:2025zwl/INDEX.md) — perturbative-limit $π\eta$ and $η\eta'$ GDAs expressed through single-meson quark/gluon DAs, with explicit flavour and isospin qualifications.
+- [Pire:2023kng](Pire:2023kng/INDEX.md) — higher-twist neutral-pair production; explicit statement that the $ηη$ GDA is modeled and $πη$ GDA is unknown in the considered analysis.
+- [Ma:2023jnp](Ma:2023jnp/INDEX.md) — S-wave $K\eta'$ two-meson distribution in quasi-two-body $B$ decays, with SU(3) and mixing assumptions.
+- [Kumano:2017lhr](Kumano:2017lhr/INDEX.md) — C-even quark/gluon pion GDAs, S- and D-wave structure and Belle $\gamma^*\gamma\to\pi^0\pi^0$ fit limitations.
+- [Yan:2025ocu](Yan:2025ocu/INDEX.md) — updated leading-order fit of twist-2 and twist-3 $\pi\pi$, $K\pi$ and $K\bar K$ two-meson distribution amplitudes in multibody $B$ decays.
 - [Lepage:1979zb](Lepage:1979zb/INDEX.md) — meson form factor, evolution equation and asymptotic pion form factor (letter).
 - [Lepage:1979za](Lepage:1979za/INDEX.md) — baryon form factors from the three-quark amplitude and helicity suppression (letter).
 - [Brodsky:1973kr](Brodsky:1973kr/INDEX.md) — dimensional counting rule for fixed-angle exclusive scattering and form factors.
@@ -137,6 +144,10 @@ Each child folder is a source-specific extract collection; see its files for the
 - [Wang:2014ira](Wang:2014ira/INDEX.md) — PQCD three-body framework in localized Dalitz regions, non-resonant form factor with Watson phases.
 - [Wang:2016rlo](Wang:2016rlo/INDEX.md) — resonances as timelike pion form factor inside the two-pion amplitude; fractions of the rate in invariant-mass windows.
 - [Li:2021cnd](Li:2021cnd/INDEX.md) — partial-wave and Gegenbauer expansion of two-meson amplitudes and their global fit.
+- [Rui:2021kbn](Rui:2021kbn/INDEX.md) — S-wave $K\pi$ two-meson distributions with LASS line shape and the light-mass and moment assumptions used in four-body $B$ decays.
+- [Zou:2020atb](Zou:2020atb/INDEX.md) — asymptotic S-wave $K\bar K$ distribution-amplitude model and its data-calibrated Gegenbauer input.
+- [Rui:2019yxx](Rui:2019yxx/INDEX.md) — LHCb-informed $B_s\to J/\psi K^+K^-$ resonance analysis restricted to isoscalar partial waves.
+- [BaBar:2011ktx](BaBar:2011ktx/INDEX.md) — $B^0\to K_S^0K_S^0K_S^0$ amplitude analysis used indirectly to set a model S-wave $K\bar K$ DA parameter.
 
 ## kT factorization, Sudakov suppression and threshold resummation
 

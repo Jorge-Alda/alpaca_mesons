@@ -2,7 +2,7 @@
 
 Use this repository as a reproducible research record. Load only the protocol section and memory files needed for the current task.
 Try to completely fulfill every request made by the user and only stop when you hit a blocker that requires external intervention. Do not consider blockers anything that is a matter of internal bookkeeping and has no bearing in the physical results.
-Don't edit or modify any file outside of the project folder. This includes temp files: everything must be done inside this folder.
+Don't edit or modify any file outside of the project folder. This includes temp files: everything must be done inside this folder. You can edit folders that are symlinked outside the project, but are not authorized to create new symlinks.
 
 ## Hierarchical Memory and Retrieval
 
