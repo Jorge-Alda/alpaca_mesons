@@ -1,15 +1,25 @@
 import matplotlib
 from pathlib import Path
+import sys
+
+# Direct execution puts only this script's directory on the import path.
+# The width calculators also use the package at the repository root.
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 matplotlib.rc_file(Path(__file__).parent / "matplotlibrc")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, LogFormatterMathtext
 import numpy as np
 if __package__:
-    from .only_up_decays import spectrum, two_photon_width, three_pseudoscalar_width, photon_two_pseudoscalar_width, sigma_two_pseudoscalar_width, baryon_pair_width
+    from .only_up_decays import spectrum, two_photon_width, three_pseudoscalar_width, photon_two_pseudoscalar_width, sigma_two_pseudoscalar_width, baryon_pair_width, unitarity_bounds
+
     from .only_up_inputs import only_up_inputs
+    from .sigma_pqcd_scaling import charged_pqcd_asymptotic_width, radial_mass, STRONG_COUPLING_AT_Z_MASS
 else:
-    from only_up_decays import spectrum, two_photon_width, three_pseudoscalar_width, photon_two_pseudoscalar_width, sigma_two_pseudoscalar_width, baryon_pair_width
+    from only_up_decays import spectrum, two_photon_width, three_pseudoscalar_width, photon_two_pseudoscalar_width, sigma_two_pseudoscalar_width, baryon_pair_width, unitarity_bounds
     from only_up_inputs import only_up_inputs
+    from sigma_pqcd_scaling import charged_pqcd_asymptotic_width, radial_mass, STRONG_COUPLING_AT_Z_MASS
 
 
 mesons_tex = {
@@ -32,7 +42,7 @@ eta = ['eta']
 etap = ['eta_prime']
 
 mesons = mesons_tex.keys()
-kappa_u = np.logspace(-3, 0.2, 500)
+kappa_u = np.logspace(-3, 0.4, 500)
 
 def masses(quartic_coupling=1e-3):
     m_pi0 = []
@@ -58,6 +68,10 @@ def masses(quartic_coupling=1e-3):
     plt.loglog(kappa_u, m_etap, label=r'$\eta^\prime$')
     plt.loglog(kappa_u, m_sigma, label=fr'$\sigma, \lambda = {quartic_coupling:.2e}$')
     plt.legend()
+    uni_bound = unitarity_bounds()
+    plt.axvline(uni_bound, color='k', lw=0.8)
+    plt.axvspan(uni_bound, np.max(kappa_u), color='none', hatch=r'///', edgecolor='k', linewidth=0.0)
+    print(f'Unitarity bound: {uni_bound}')
     plt.xlim(np.min(kappa_u), np.max(kappa_u))
     plt.ylim(1e-3, 10)
     plt.xlabel(r'$\kappa_u$')
@@ -98,6 +112,9 @@ def gammagamma(m_alp):
     plt.ylabel(r'$\Gamma$ [GeV]')
     plt.xlim(np.min(kappa_u), np.max(kappa_u))
     alp_mass_axis(plt.gca(), kappa_u, m_alp)
+    uni_bound = unitarity_bounds()
+    plt.axvline(uni_bound, color='k', lw=0.8)
+    plt.axvspan(uni_bound, np.max(kappa_u), color='none', hatch=r'///', edgecolor='k', linewidth=0.0)
     plt.legend()
     plt.tight_layout(pad=0.1)
     plt.savefig('plots/murayama_photons.pdf', bbox_inches='tight')
@@ -138,7 +155,8 @@ def three_mesons(m_alp, quartic_coupling=1e-3):
                         f_a, B_0, f_pi = inputs['f_a'], inputs['B_0'], inputs['f_pi']
                         up_mass = inputs['hat_S'][0][0, 0]
                         sigma_squared = B_0*up_mass*f_pi**2/f_a**2 + 2*quartic_coupling*f_a**2
-                        dw.append(three_pseudoscalar_width(inputs, [meson1, meson2, meson3], sigma_squared) )
+                        #dw.append(three_pseudoscalar_width(inputs, [meson1, meson2, meson3], sigma_squared) )
+                        dw.append(three_pseudoscalar_width(inputs, [meson1, meson2, meson3], None) )
                     if any(dw) and np.max(dw) > 1e-12:
                         n_pions = sum(1 for m in [meson1, meson2, meson3] if m in pions)
                         n_kaons = sum(1 for m in [meson1, meson2, meson3] if m in kaons)
@@ -157,10 +175,13 @@ def three_mesons(m_alp, quartic_coupling=1e-3):
     plt.xlabel(r'$\kappa_u$')
     plt.ylabel(r'$\Gamma(a\to 3P)$ [GeV]')
     plt.xlim(np.min(kappa_u), np.max(kappa_u))
+    uni_bound = unitarity_bounds()
+    plt.axvline(uni_bound, color='k', lw=0.8)
+    plt.axvspan(uni_bound, np.max(kappa_u), color='none', hatch=r'///', edgecolor='k', linewidth=0.0)
     plt.legend(ncols=3, fontsize=6, borderpad=0.2, labelspacing=0.1, handlelength=1.4)
     alp_mass_axis(plt.gca(), kappa_u, m_alp)
     plt.tight_layout(pad=0.1)
-    plt.savefig('plots/murayama_3P.pdf', bbox_inches='tight')
+    plt.savefig('plots/murayama_3P_no_sigma.pdf', bbox_inches='tight')
 
 def gammaPP(m_alp):
     Gammagammapipi = []
@@ -174,6 +195,9 @@ def gammaPP(m_alp):
     plt.figure()
     plt.loglog(kappa_u, Gammagammapipi, label=r'$\gamma\pi^+\pi^-$')
     plt.loglog(kappa_u, GammagammaKK, label=r'$\gamma K^+ K^-$')
+    uni_bound = unitarity_bounds()
+    plt.axvline(uni_bound, color='k', lw=0.8)
+    plt.axvspan(uni_bound, np.max(kappa_u), color='none', hatch=r'///', edgecolor='k', linewidth=0.0)
     plt.title(r'WZW only')
     plt.xlabel(r'$\kappa_u$')
     plt.ylabel(r'$\Gamma(a\to\gamma PP)$ [GeV]')
@@ -183,7 +207,16 @@ def gammaPP(m_alp):
     plt.tight_layout(pad=0.1)
     plt.savefig('plots/murayama_gammaPP.pdf', bbox_inches='tight')
 
-def sigma_PP(m_sigma, quartic_coupling=1e-3):
+def sigma_PP(m_sigma, quartic_coupling=1e-3, pqcd_normalization=None,
+             pqcd_strong_coupling=STRONG_COUPLING_AT_Z_MASS):
+    """Plot Gamma(sigma -> 2P) at LO chiral order and return the curves {channel: widths}.
+
+    With pqcd_normalization = C (dimensionless), also draw the pQCD-like
+    power law C^2 alpha_s^2 B_0^2 m_u^2 f_pi^4/(16 pi f_a^2 m_sigma^5) of
+    pi+ pi- and K+ K- (same f_pi for both; scaling estimate, normalization not
+    computed), only where m_sigma >= 2 GeV (display choice), as a separate
+    dashed line returned under the key 'pqcd_charged' (NaN below 2 GeV).
+    """
     dw_channels = {}
     for i, meson1 in enumerate(mesons):
         for j, meson2 in enumerate(mesons):
@@ -197,10 +230,20 @@ def sigma_PP(m_sigma, quartic_coupling=1e-3):
     plt.figure()
     for (channel, color) in zip(dw_channels.keys(), colors):
         plt.loglog(kappa_u, dw_channels[channel], label=f'${channel}$', color=color)
+    curves = dict(dw_channels)
+    if pqcd_normalization is not None:
+        pqcd_width = np.array([charged_pqcd_asymptotic_width(k, quartic_coupling, pqcd_normalization, pqcd_strong_coupling)
+                               if radial_mass(k, quartic_coupling) >= 2. else np.nan for k in kappa_u])
+        plt.loglog(kappa_u, pqcd_width, ls='--', color='k',
+                   label=rf'$\pi^+\pi^-, K^+K^-$: pQCD-like scaling, normalization not computed ($C={pqcd_normalization:.3g}$, $\alpha_s={pqcd_strong_coupling:.3g}$)')
+        curves['pqcd_charged'] = pqcd_width
     plt.title(rf'LO-$\chi$PT only, $\lambda={quartic_coupling:.2e}$')
     plt.xlabel(r'$\kappa_u$')
     plt.ylabel(r'$\Gamma(\sigma\to 2P)$ [GeV]')
-    plt.xlim(1e-3, 1)
+    uni_bound = unitarity_bounds()
+    plt.axvline(uni_bound, color='k', lw=0.8)
+    plt.axvspan(uni_bound, np.max(kappa_u), color='none', hatch=r'///', edgecolor='k', linewidth=0.0)
+    plt.xlim(np.min(kappa_u), np.max(kappa_u))
     plt.legend(ncols=3, fontsize=6, borderpad=0.2, labelspacing=0.1, handlelength=1.4)
     # Find each crossing of round mass values without inverting the full curve.
     mass_axis = plt.gca().twiny()
@@ -228,6 +271,7 @@ def sigma_PP(m_sigma, quartic_coupling=1e-3):
     mass_axis.set_xlabel(r'$m_\sigma$ [GeV]')
     plt.tight_layout(pad=0.1)
     plt.savefig('plots/murayama_sigma2P.pdf', bbox_inches='tight')
+    return curves
 
 def baryons(m_alp):
     baryons_latex = {
@@ -248,6 +292,9 @@ def baryons(m_alp):
         plt.loglog(kappa_u, channel_dw, label='$'+channel_tex+'$')
     plt.legend()
     plt.title(r'LO-B$\chi$PT only')
+    uni_bound = unitarity_bounds()
+    plt.axvline(uni_bound, color='k', lw=0.8)
+    plt.axvspan(uni_bound, np.max(kappa_u), color='none', hatch=r'///', edgecolor='k', linewidth=0.0)
     plt.xlabel(r'$\kappa_u$')
     plt.ylabel(r'$\Gamma(a\to B\overline{B}$ [GeV]')
     plt.xlim(np.min(kappa_u), np.max(kappa_u))
@@ -258,8 +305,11 @@ def baryons(m_alp):
 
 if __name__ == '__main__':
     m_alp, m_sigma = masses()
-    gammagamma(m_alp)
-    three_mesons(m_alp)
-    gammaPP(m_alp)
-    sigma_PP(m_sigma)
-    baryons(m_alp)
+    with open('m_alp_murayama.txt', 'wt') as f:
+        for k, m in zip(kappa_u,m_alp):
+            f.write(f'{k}\t{m}\n')
+    #gammagamma(m_alp)
+    #three_mesons(m_alp)
+    #gammaPP(m_alp)
+    #sigma_PP(m_sigma)
+    #baryons(m_alp)

@@ -27,6 +27,23 @@ from calculate_alp_meson_masses_finite import calculate_masses
 from alp_photon_pp_wzw_finite_mixing import external_legs, wzw_coefficient
 
 
+def unitarity_bounds():
+    """Return the primary high-energy tree-level bound on positive kappa_u.
+
+    The result contains the upper bound for the two meson channels, in
+    ``a_P3_to_P3_P3``. The ``a_sigma``
+
+    These are the unmixed, high-energy contact limits in
+    memory/alp/radial-mode/couplings-and-decays/murayama-alp-unitarity.md;
+    P3 is the lambda_3 field, not a physical neutral pion. They omit the
+    coupled meson channels and require the weak-mixing approximation.
+    """
+    from only_up_inputs import B_ZERO, PION_DECAY_CONSTANT
+
+    return 16 * math.pi * PION_DECAY_CONSTANT / B_ZERO
+
+
+
 def spectrum(inputs):
     return calculate_masses(inputs['f_a'], inputs['m_a0'], inputs['hat_S'],
                             inputs['hat_P'], inputs['hat_Theta'], B_0=inputs['B_0'],

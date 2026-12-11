@@ -2,7 +2,7 @@
 title: Literature extracts index
 status: literature
 created: 2026-10-01
-updated: 2026-11-21
+updated: 2026-12-02
 bibtex_keys: []
 provenance: literature
 ---
@@ -88,3 +88,13 @@ Each child folder is a source-specific extract collection; see its files for the
 - [Weinberg:1966kf](Weinberg:1966kf/INDEX.md) — leading-order $\pi\pi$ S-wave amplitudes, isospin channels and normalization (pre-arXiv paper; full text unverified).
 - [Chivukula:1992gi](Chivukula:1992gi/INDEX.md) — $SU(N)$ Goldstone scattering at leading order: S-wave channel amplitudes, largest singlet eigenvalue and unitarity bound $\sim4\pi f/\sqrt{N}$.
 - [Georgi:1986df](Georgi:1986df/INDEX.md) — derivative versus anomaly-induced axion couplings (pre-arXiv paper; abstract-level only).
+
+- [Brodsky:1973kr](Brodsky:1973kr/INDEX.md) — dimensional counting rule for fixed-angle amplitudes and form factors, $F_H(t)\sim t^{1-n_H}$ (preprint version).
+- [Matveev:1973ra](Matveev:1973ra/INDEX.md) — automodellism scaling of large-angle scattering and form factors, meson $F(t)\sim1/t$.
+- [Lepage:1980fj](Lepage:1980fj/INDEX.md) — factorization of exclusive processes, $F_\pi\to16\pi\alpha_sf_\pi^2/Q^2$ with $f_\pi=93$ MeV, hadron helicity conservation.
+- [Farrar:1979aw](Farrar:1979aw/INDEX.md) — abstract-level asymptotic pion form factor for $Q^2\to\pm\infty$ (full text not obtained).
+- [Efremov:1979qk](Efremov:1979qk/INDEX.md) — factorization of the pion form factor and the $1/Q^2$ versus $1/Q^4$ projection statement (preprint version).
+- [Chernyak:1983ej](Chernyak:1983ej/INDEX.md) — review of exclusive processes: counting and helicity rules, twist-3 correction to the pion form factor and its endpoint logarithm.
+- [Cheng:2014rka](Cheng:2014rka/INDEX.md) — scalar pion form factor in $k_T$ factorization: twist-2 $\times$ twist-3 structure, endpoint behaviour, timelike continuation.
+- [Beneke:1999br](Beneke:1999br/INDEX.md) — chirally enhanced twist-3 factor $r_\chi$ and endpoint breakdown of factorization.
+- [Braun:1989iv](Braun:1989iv/INDEX.md) — twist-3 and twist-4 pion distribution amplitudes (abstract-level; full text not obtained).
