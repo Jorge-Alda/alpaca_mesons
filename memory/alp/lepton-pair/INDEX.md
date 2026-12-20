@@ -3,7 +3,7 @@ title: ALP lepton-pair memory index
 status: mixed
 created: 2026-10-23
 updated: 2026-12-20
-bibtex_keys: [Messerli:2025rnv, Alda:2026nrd, Bauer:2020jbp, Kampf:2011ty, Roig:2013baa, Ecker:1988te, Ecker:1989yg, Ruiz-Femenia:2003jdx, GomezDumm:2010ra, Hoferichter:2018kwz, Hoferichter:2023bjm, Hoferichter:2025lcz, Niecknig:2012sj, Bali:2021qem, Omnes:1958hv, ParticleDataGroup:2024cfk]
+bibtex_keys: [Messerli:2025rnv, Alda:2026nrd, Bauer:2020jbp, Kampf:2011ty, Knecht:2001qf, Roig:2013baa, Ecker:1988te, Ecker:1989yg, Ruiz-Femenia:2003jdx, GomezDumm:2010ra, Hoferichter:2018kwz, Hoferichter:2023bjm, Hoferichter:2025lcz, Niecknig:2012sj, Bali:2021qem, Omnes:1958hv, ParticleDataGroup:2024cfk]
 provenance: assumption
 ---
 
@@ -16,6 +16,7 @@ provenance: assumption
 - [alp-axial-asymptotic-tff.md](alp-axial-asymptotic-tff.md) — executed LO $U(3)$ ChPT ALP axial-current matrix elements, 2-loop QCD singlet RG evolution with $c,b$ thresholds, and massive asymptotic spectral TFF checks (`Messerli:2025rnv` Eq. (4.7)).
 - [alp-doubly-virtual-tff-library.md](alp-doubly-virtual-tff-library.md) — deterministic source-linear doubly virtual ALP TFF library (`scripts/alp_doubly_virtual_tff_library.py`) with dispersive $\rho,\omega,\phi$ propagators, Prescription A/B matching, spectral export API, $\pi^0/\eta/\eta'$ benchmarks, and OZI coupling bounds.
 - [alp-gluophilic-lepton-pair-loop.md](alp-gluophilic-lepton-pair-loop.md) — deterministic unnormalized Passarino--Veltman $a\to\ell^+\ell^-$ two-photon loop engine (`scripts/alp_lepton_pair_loop.py`) with swappable PV backend, `Messerli:2025rnv` Table 1 and Table 2 validations, and purely gluophilic widths and uncertainty budgets.
+- [alp-excited-pseudoscalar-sensitivity.md](alp-excited-pseudoscalar-sensitivity.md) — quantitative sensitivity audit of excited-pseudoscalar $P(1300)$ mass, finite width, flavor/SU(3) channel splitting, complete decoupling ($M_P\to\infty$), and two-vector-multiplet LMD+V comparison on the ALP TFF, gluophilic $a\to\ell^+\ell^-$ widths, and $\pi^0/\eta/\eta'$ pole residues.
 - [alp-doubly-virtual-tff.md](alp-doubly-virtual-tff.md) — initial tree-level source-resolved ALP TFF with VJP/VVP resonance terms and both virtualities.
 - [alp-tff-mixed-vector-strategy.md](alp-tff-mixed-vector-strategy.md) — first-deliverable choice to treat the broad $\rho$ dispersively and the narrower $\omega,\phi$ as poles, with matching rules and deferred error quantification.
 - [alp-tff-mixed-rho-isoscalar-vvp.md](alp-tff-mixed-rho-isoscalar-vvp.md) — retain the general-source mixed $\rho I$ VVP term with a dispersively self-energy-dressed $\rho$ response and narrow-pole $\omega/\phi$ leg; matching to the two-pion continuum remains open.
