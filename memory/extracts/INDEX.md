@@ -60,6 +60,7 @@ Each child folder is a source-specific extract collection; see its files for the
 - [Kastner:2008ch](Kastner:2008ch/INDEX.md) — source-specific literature extracts.
 - [Kubis:2001bx](Kubis:2001bx/INDEX.md) — source-specific literature extracts.
 - [Kubis:2001ij](Kubis:2001ij/INDEX.md) — source-specific literature extracts.
+- [Li:2026xhe](Li:2026xhe/INDEX.md) — NNLO large-$N_C$ $U(3)$ ChPT axion--meson mixing, doubly virtual meson/axion TFFs, LEC fits, and QCD-induced axion--photon coupling.
 - [Nehme:2001wa](Nehme:2001wa/INDEX.md) — source-specific literature extracts.
 - [Nehme:2001wf](Nehme:2001wf/INDEX.md) — source-specific literature extracts.
 - [Niecknig:2012sj](Niecknig:2012sj/INDEX.md) — source-specific literature extracts.
