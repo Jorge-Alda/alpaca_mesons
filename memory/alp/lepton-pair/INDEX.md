@@ -11,6 +11,7 @@ provenance: assumption
 
 - [alp-lepton-pair-calculation-plan.md](alp-lepton-pair-calculation-plan.md) — staged plan for the two-photon-loop decay $a\to\ell^+\ell^-$ using a doubly virtual ALP transition form factor.
 - [alp-gluophilic-tff-branch-plan.md](alp-gluophilic-tff-branch-plan.md) — finalized `alps_Bfield` technical plan for the `Kampf:2011ty` + `Messerli:2025rnv` doubly virtual ALP TFF and $a\to\ell^+\ell^-$ loop over $2m_e < m_a \le 1\,\mathrm{GeV}$.
+- [alp-doubly-virtual-tff-physics-summary.md](alp-doubly-virtual-tff-physics-summary.md) — self-contained physics formulas and derivation of every component of the doubly virtual ALP TFF in `Alda:2026nrd` notation.
 - [alp-kampf-tff-mapping.md](alp-kampf-tff-mapping.md) — executed symbolic mapping of `Kampf:2011ty` odd-parity operators and excited-pseudoscalar exchange onto the doubly virtual ALP TFF, UV constant cancellation audit, and exact partial fractions.
 - [alp-axial-asymptotic-tff.md](alp-axial-asymptotic-tff.md) — executed LO $U(3)$ ChPT ALP axial-current matrix elements, 2-loop QCD singlet RG evolution with $c,b$ thresholds, and massive asymptotic spectral TFF checks (`Messerli:2025rnv` Eq. (4.7)).
 - [alp-doubly-virtual-tff-library.md](alp-doubly-virtual-tff-library.md) — deterministic source-linear doubly virtual ALP TFF library (`scripts/alp_doubly_virtual_tff_library.py`) with dispersive $\rho,\omega,\phi$ propagators, Prescription A/B matching, spectral export API, $\pi^0/\eta/\eta'$ benchmarks, and OZI coupling bounds.
