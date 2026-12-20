@@ -2,14 +2,19 @@
 title: ALP lepton-pair memory index
 status: mixed
 created: 2026-10-23
-updated: 2026-10-28
-bibtex_keys: [Messerli:2025rnv, Alda:2026nrd, Bauer:2020jbp, Ecker:1988te, Ecker:1989yg, Ruiz-Femenia:2003jdx, GomezDumm:2010ra, Hoferichter:2023bjm, Hoferichter:2025lcz, Niecknig:2012sj]
+updated: 2026-12-20
+bibtex_keys: [Messerli:2025rnv, Alda:2026nrd, Bauer:2020jbp, Kampf:2011ty, Roig:2013baa, Ecker:1988te, Ecker:1989yg, Ruiz-Femenia:2003jdx, GomezDumm:2010ra, Hoferichter:2018kwz, Hoferichter:2023bjm, Hoferichter:2025lcz, Niecknig:2012sj, Bali:2021qem, Omnes:1958hv, ParticleDataGroup:2024cfk]
 provenance: assumption
 ---
 
 # ALP lepton-pair records
 
 - [alp-lepton-pair-calculation-plan.md](alp-lepton-pair-calculation-plan.md) — staged plan for the two-photon-loop decay $a\to\ell^+\ell^-$ using a doubly virtual ALP transition form factor.
+- [alp-gluophilic-tff-branch-plan.md](alp-gluophilic-tff-branch-plan.md) — finalized `alps_Bfield` technical plan for the `Kampf:2011ty` + `Messerli:2025rnv` doubly virtual ALP TFF and $a\to\ell^+\ell^-$ loop over $2m_e < m_a \le 1\,\mathrm{GeV}$.
+- [alp-kampf-tff-mapping.md](alp-kampf-tff-mapping.md) — executed symbolic mapping of `Kampf:2011ty` odd-parity operators and excited-pseudoscalar exchange onto the doubly virtual ALP TFF, UV constant cancellation audit, and exact partial fractions.
+- [alp-axial-asymptotic-tff.md](alp-axial-asymptotic-tff.md) — executed LO $U(3)$ ChPT ALP axial-current matrix elements, 2-loop QCD singlet RG evolution with $c,b$ thresholds, and massive asymptotic spectral TFF checks (`Messerli:2025rnv` Eq. (4.7)).
+- [alp-doubly-virtual-tff-library.md](alp-doubly-virtual-tff-library.md) — deterministic source-linear doubly virtual ALP TFF library (`scripts/alp_doubly_virtual_tff_library.py`) with dispersive $\rho,\omega,\phi$ propagators, Prescription A/B matching, spectral export API, $\pi^0/\eta/\eta'$ benchmarks, and OZI coupling bounds.
+- [alp-gluophilic-lepton-pair-loop.md](alp-gluophilic-lepton-pair-loop.md) — deterministic unnormalized Passarino--Veltman $a\to\ell^+\ell^-$ two-photon loop engine (`scripts/alp_lepton_pair_loop.py`) with swappable PV backend, `Messerli:2025rnv` Table 1 and Table 2 validations, and purely gluophilic widths and uncertainty budgets.
 - [alp-doubly-virtual-tff.md](alp-doubly-virtual-tff.md) — initial tree-level source-resolved ALP TFF with VJP/VVP resonance terms and both virtualities.
 - [alp-tff-mixed-vector-strategy.md](alp-tff-mixed-vector-strategy.md) — first-deliverable choice to treat the broad $\rho$ dispersively and the narrower $\omega,\phi$ as poles, with matching rules and deferred error quantification.
 - [alp-tff-mixed-rho-isoscalar-vvp.md](alp-tff-mixed-rho-isoscalar-vvp.md) — retain the general-source mixed $\rho I$ VVP term with a dispersively self-energy-dressed $\rho$ response and narrow-pole $\omega/\phi$ leg; matching to the two-pion continuum remains open.

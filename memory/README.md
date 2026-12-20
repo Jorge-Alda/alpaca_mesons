@@ -2,7 +2,7 @@
 title: Research memory index
 status: mixed
 created: 2026-09-22
-updated: 2026-10-27
+updated: 2026-12-20
 bibtex_keys: []
 provenance: assumption
 ---

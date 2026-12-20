@@ -2,7 +2,7 @@
 title: Literature extracts index
 status: literature
 created: 2026-10-01
-updated: 2026-10-29
+updated: 2026-12-20
 bibtex_keys: []
 provenance: literature
 ---
@@ -56,6 +56,7 @@ Each child folder is a source-specific extract collection; see its files for the
 - [Knecht:2001qf](Knecht:2001qf/INDEX.md) — pion TFF single-virtual falloff and symmetric OPE coefficient adapted to the canonical fixed-phase signed scalar.
 - [Kaiser:1998ds](Kaiser:1998ds/INDEX.md) — general singlet-source derivative terms and the field redefinition that removes the $V_4$ cross term.
 - [Kaiser:2000gs](Kaiser:2000gs/INDEX.md) — source-specific literature extracts.
+- [Kampf:2011ty](Kampf:2011ty/INDEX.md) — odd-intrinsic-parity $\mathcal{O}(p^6)$ RChT operator basis, short-distance constraints, and pion transition form factor.
 - [Kastner:2008ch](Kastner:2008ch/INDEX.md) — source-specific literature extracts.
 - [Kubis:2001bx](Kubis:2001bx/INDEX.md) — source-specific literature extracts.
 - [Kubis:2001ij](Kubis:2001ij/INDEX.md) — source-specific literature extracts.
@@ -78,7 +79,7 @@ Each child folder is a source-specific extract collection; see its files for the
 - [Moussallam:2021dpk](Moussallam:2021dpk/INDEX.md) — nonideal vector mixing from mass and decay inputs.
 
 - [Kucukarslan:2006wk](Kucukarslan:2006wk/INDEX.md) — direct antisymmetric-tensor omega–phi mixing and off-shell convention audit.
-- [Messerli:2025rnv](Messerli:2025rnv/INDEX.md) — reduced dilepton-loop normalization, TFF convention, and model-independent two-photon absorptive part.
+- [Messerli:2025rnv](Messerli:2025rnv/INDEX.md) — dispersive doubly-virtual $\eta^{(\prime)}$ transition form factor, dilepton loop evaluation, and local/gluonic BSM matching.
 - [Adlarson:2016hpp](Adlarson:2016hpp/INDEX.md) — A2 electron-channel spectra for $\omega\to\pi^0 e^+e^-$ and the associated eta Dalitz measurement.
 - [NA60:2016nad](NA60:2016nad/INDEX.md) — NA60 muon-channel spectra for $\omega\to\pi^0\mu^+\mu^-$ and the associated eta Dalitz measurement.
 - [Pelaez:2019eqa](Pelaez:2019eqa/INDEX.md) — full Madrid isovector P-wave parameterization with 2024 corrected coefficients for KT phase inputs.
