@@ -46,6 +46,8 @@ Each child folder is a source-specific extract collection; see its files for the
 - [Fariborz:1999gr](Fariborz:1999gr/INDEX.md) — source-specific literature extracts.
 - [GomezDumm:2013sib](GomezDumm:2013sib/INDEX.md) — source-specific literature extracts.
 - [GomezDumm:2010ra](GomezDumm:2010ra/INDEX.md) — five-operator local $VPPP$ basis and the ideal-mixing on-shell $ω\to3\pi$ contact combination.
+- [GomezDumm:2026jwe](GomezDumm:2026jwe/INDEX.md) — magnetized $\pi^0\to e^+e^-$ decay via $\pi^0$--$\gamma^{(2)}$ mixing, Landau-level lepton states, and exact rest-frame decay width.
+- [GomezDumm:2026rkn](GomezDumm:2026rkn/INDEX.md) — all-orders NJL $\pi^0$--$\gamma^{(2)}$ mixing, magnetized pion mass and couplings, and QED/QCD vacuum polarization in a uniform magnetic field.
 - [Hanhart:2012wi](Hanhart:2012wi/INDEX.md) — source-specific literature extracts.
 - [Harada:2003jx](Harada:2003jx/INDEX.md) — source-specific literature extracts.
 - [Herrera-Siklody:1996tqr](Herrera-Siklody:1996tqr/INDEX.md) — source-specific literature extracts.
