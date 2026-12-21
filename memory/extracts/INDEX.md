@@ -84,7 +84,12 @@ Each child folder is a source-specific extract collection; see its files for the
 - [Kucukarslan:2006wk](Kucukarslan:2006wk/INDEX.md) — direct antisymmetric-tensor omega–phi mixing and off-shell convention audit.
 - [Messerli:2025rnv](Messerli:2025rnv/INDEX.md) — dispersive doubly-virtual $\eta^{(\prime)}$ transition form factor, dilepton loop evaluation, and local/gluonic BSM matching.
 - [Adlarson:2016hpp](Adlarson:2016hpp/INDEX.md) — A2 electron-channel spectra for $\omega\to\pi^0 e^+e^-$ and the associated eta Dalitz measurement.
-- [NA60:2016nad](NA60:2016nad/INDEX.md) — NA60 muon-channel spectra for $\omega\to\pi^0\mu^+\mu^-$ and the associated eta Dalitz measurement.
+- [NA60:2016nad](NA60:2016nad/INDEX.md) — muon-pair spectra in vector and pseudoscalar Dalitz decays.
 - [Pelaez:2019eqa](Pelaez:2019eqa/INDEX.md) — full Madrid isovector P-wave parameterization with 2024 corrected coefficients for KT phase inputs.
 - [Colangelo:2018mtw](Colangelo:2018mtw/INDEX.md) — updated Roy-equation P-wave phase input fitted to $e^+e^-\to\pi^+\pi^-$ data and its uncertainty/continuation treatment.
 - [DiLuzio:2026poh](DiLuzio:2026poh/INDEX.md) — CP-odd axion–meson mass matrix from a dynamical Peccei–Quinn field and its quark-mass spurion.
+- [Fiorillo:2021gsw](Fiorillo:2021gsw/INDEX.md) — ALP bremsstrahlung and gamma-ray conversion forecasts for neutron-star mergers.
+- [Dev:2023hax](Dev:2023hax/INDEX.md) — photon-coupled MeV–GeV ALPs in multimessenger observations of GW170817.
+- [Caputo:2022mah](Caputo:2022mah/INDEX.md) — low-energy supernova calorimetry for radiative particle decays.
+- [Ghosh:2025brn](Ghosh:2025brn/INDEX.md) — heavy-ALP production and trapping in short-GRB fireballs.
+- [Reynoso:2017mal](Reynoso:2017mal/INDEX.md) — heavy-ALP production, escape and decay in GRB accretion disks.

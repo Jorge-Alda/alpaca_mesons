@@ -119,11 +119,11 @@ Evaluated on the `Alda:2026nrd` LO $U(3)$ pole-residue profiles (Prescription A,
 | $\eta' \to e^+e^-$ | $0.9578$ | $+46.1104$ | $-19.0403$ | $-23.6751$ | $-0.1940$ | $+46.76(24) - 18.87\,i$ |
 | $\eta' \to \mu^+\mu^-$ | $0.9578$ | $+2.8465$ | $-5.6783$ | $-7.0604$ | $-0.1897$ | $+3.11(13) - 5.63\,i$ |
 
-$^*$LO $U(3)$ diagonalization produces $m_\eta = 0.4941\,\mathrm{GeV}$ rather than the physical $0.5479\,\mathrm{GeV}$. On $\eta'$ (where $m_{\eta'} = 0.9578\,\mathrm{GeV}$ matches experiment), our parameter-free $U(3)$ `Kampf:2011ty` + dispersive-$\rho$ pole residue reproduces `Messerli:2025rnv` Table 2 to $1.4\%$ on $\operatorname{Re}\mathcal{A}_e$ and $0.9\%$ on both $\operatorname{Im}\mathcal{A}_e$ and $\operatorname{Im}\mathcal{A}_\mu$, capturing the full $\sim 20\%$ hadronic reduction relative to $\operatorname{Im}_{\gamma\gamma}\mathcal{A}_\ell$.
+$^*$The LO $\eta$ pole lies at $0.4941\,\mathrm{GeV}$, about $54\,\mathrm{MeV}$ below the physical mass. The real muon amplitude differs by $3.3$ quoted reference errors, but the comparison uses different kinematics and cannot isolate a mass effect. For $\eta'$ the electron and muon real parts lie respectively $2.7$ and $2.0$ reference errors low. Both imaginary parts agree to within $1\%$. These narrow-isoscalar comparisons do not test the dressed $\omega,\phi$ used at the upper ALP masses. A [separate run](u3-vvp-coupling-pole-sensitivity.md) at the $\eta'$ pole dresses both isoscalars. The real parts change from $46.1104$ to $46.0576$ for electrons and from $2.8465$ to $2.8243$ for muons. The normalized propagators leave $F(0,0)$ unchanged.
 
 # Purely gluophilic ALP benchmarks and uncertainty budgets
 
-Evaluated for $c_G = 1$, $c_q^{AP} = c_\gamma = c_\ell = 0$ at $\mu_{\mathrm{had}}$, $f_a = 1\,\mathrm{TeV}$ (baseline: `BL`, Prescription A with $M_{V'} = 1.45\,\mathrm{GeV}$, dispersive $\rho$ with $p_{R,\rho} = M_\rho$, narrow $\omega/\phi$ for $m_a < 0.75\,\mathrm{GeV}$ and dressed $\omega/\phi$ for $m_a \ge 0.75\,\mathrm{GeV}$, $s_m = 1.5\,\mathrm{GeV}^2$, $\mu_0 = 1.0\,\mathrm{GeV}$).
+Evaluated for $c_G = 1$, $c_q^{AP} = c_\gamma = c_\ell = 0$ at $\mu_{\mathrm{had}}$, $f_a = 1\,\mathrm{TeV}$ (Hypothesis 2 reference, $d_2=0$, `BL`, Prescription A with $M_{V'} = 1.45\,\mathrm{GeV}$, dispersive $\rho$ with $p_{R,\rho} = M_\rho$, narrow $\omega/\phi$ for $m_a < 0.75\,\mathrm{GeV}$ and dressed $\omega/\phi$ for $m_a \ge 0.75\,\mathrm{GeV}$, $s_m = 1.5\,\mathrm{GeV}^2$, $\mu_0 = 1.0\,\mathrm{GeV}$).
 
 ## 1. Central unnormalized amplitudes, partial widths, and ratios
 
@@ -150,13 +150,13 @@ Evaluated for $c_G = 1$, $c_q^{AP} = c_\gamma = c_\ell = 0$ at $\mu_{\mathrm{had
 
 ### Exact $F_{a\gamma\gamma}(0,0) = 0$ zero crossing
 
-In the baseline LO $U(3)$ model, $F_{a\gamma\gamma}(0,0)$ passes smoothly through zero at $m_a^* = 0.626328\,\mathrm{GeV}$ (between the $\eta$ and $\eta'$ poles). At $m_a = m_a^*$, the two-real-photon discontinuity vanishes identically ($\operatorname{Im}_{\gamma\gamma}\mathcal{M}_{\mathrm{red},\ell} = 0$), while the unnormalized off-shell dispersive loop and its open $\pi^+\pi^-\gamma$ absorptive part remain finite, smooth, and nonzero:
+In the baseline LO $U(3)$ model, $F_{a\gamma\gamma}(0,0)$ passes smoothly through zero at $m_a^* \simeq 0.63\,\mathrm{GeV}$ (between the $\eta$ and $\eta'$ poles). At $m_a = m_a^*$, the two-real-photon discontinuity vanishes identically ($\operatorname{Im}_{\gamma\gamma}\mathcal{M}_{\mathrm{red},\ell} = 0$), while the unnormalized off-shell dispersive loop and its open $\pi^+\pi^-\gamma$ absorptive part remain finite, smooth, and nonzero. The pole mass offset limits the physical precision of this location. The extra digits in the numerical test below identify its input.
 - $a \to e^+e^-$: $\mathcal{M}_{\mathrm{red},e}(m_a^*) = (+6.0752 + 0.5260\,i)\times 10^{-5}\,\mathrm{GeV}^{-1}$, $\Gamma(a\to e^+e^-) = 2.7447\times 10^{-25}\,\mathrm{GeV}$.
 - $a \to \mu^+\mu^-$: $\mathcal{M}_{\mathrm{red},\mu}(m_a^*) = (+2.8080 + 0.1375\,i)\times 10^{-5}\,\mathrm{GeV}^{-1}$, $\Gamma(a\to \mu^+\mu^-) = 2.3479\times 10^{-21}\,\mathrm{GeV}$.
 
-Above $2 M_\pi$, hadronic intermediate states ($\pi^+\pi^-\gamma$ from dispersive $\rho$, plus $3\pi\gamma$ from dressed $\omega$) reduce $|\operatorname{Im}\mathcal{M}_{\mathrm{red},\ell}|$ relative to $|\operatorname{Im}_{\gamma\gamma}\mathcal{M}_{\mathrm{red},\ell}|$ by $8.1\%$ at $0.85\,\mathrm{GeV}$ and $24.8\%$ at $1.00\,\mathrm{GeV}$, confirming quantitatively that the two-photon unitarity bound does not apply above $2 M_\pi$.
+The dispersive $\rho$ includes $\pi^+\pi^-\gamma$ above $2M_\pi$. Keeping the $\omega$ narrow omits the $3\pi\gamma$ continuum between its threshold and $0.75\,\mathrm{GeV}$. In both channels the magnitude of the imaginary part exceeds the two-photon contribution at $0.65\,\mathrm{GeV}$ and falls below it by $8.1\%$ at $0.85\,\mathrm{GeV}$ and $24.8\%$ at $1.00\,\mathrm{GeV}$.
 
-## 2. Separated relative uncertainty budget on $\Gamma(a \to \ell^+\ell^-)$ [%]
+## 2. Partial uncertainty budget on $\Gamma(a \to \ell^+\ell^-)$ [%]
 
 Five separated systematic groups are evaluated at every benchmark mass:
 - **(i) `sm+mu0`:** $s_m \in [1.3, 1.9]\,\mathrm{GeV}^2$ and singlet RG scale $\mu_0 \in [1.0, 2.0]\,\mathrm{GeV}$;
@@ -186,7 +186,11 @@ Five separated systematic groups are evaluated at every benchmark mass:
 | $0.85$ | $0.29$ | $0.54$ | $0.40$ | $4.80$ | $19.96$ | $78.61$ | $1.32$ | $20.02$ | $78.63$ |
 | $1.00$ | $1.03$ | $0.91$ | $0.40$ | $5.51$ | $16.72$ | $65.01$ | $1.73$ | $16.87$ | $65.05$ |
 
-Away from the destructive-interference zero-crossing window around $m_a^* = 0.626\,\mathrm{GeV}$, all TFF matching, asymptotic, RG, barrier, and finite-width systematics remain $\lesssim 1\text{--}2\%$ on $\Gamma(a\to\ell^+\ell^-)$, while the dominant theory uncertainty above $0.40\,\mathrm{GeV}$ is the LO $U(3)$ singlet-channel OZI / $F_0$ normalization systematic ($\sim 16\text{--}20\%$ under the $\eta$ $2\sigma$ bound; $62\text{--}79\%$ under the conservative $\eta'$ $2\sigma$ envelope). Near $0.65\,\mathrm{GeV}$, shifting $\kappa_{13}^V$ moves the zero-crossing mass $m_a^*$, explaining the large local relative uncertainty in that narrow cancellation region.
+The totals combine only the listed variations. At $0.85$ and $1.00\,\mathrm{GeV}$ the $\eta$ constraint gives roughly $16$–$20\%$ and the alternative $\eta'$ envelope $62$–$79\%$. Both assume fixed single-trace couplings. Near $0.65\,\mathrm{GeV}$ a shift of the cancellation can dominate the relative change.
+
+In the [split-vector Hypothesis 2 calculation](u3-vvp-coupling-pole-sensitivity.md), transferring $d_2=-0.006015$ from the degenerate-vector $\eta'$ comparison changes the electron and muon widths by $+40.4\%$ and $+38.6\%$ at $0.85\,\mathrm{GeV}$, and by $+75.3\%$ and $+73.0\%$ at $1\,\mathrm{GeV}$. This is a sensitivity test. The input was chosen using a different vector spectrum and a single pole.
+
+The totals omit the [choice of singlet couplings and vector masses](alp-kampf-tff-mapping.md), higher chiral orders and the mismatch of singly and doubly virtual normalizations. The [small-mass comparison](alp-tff-li-2026xhe-comparison.md) suggests a $7$–$11\%$ change in a rate if the entire amplitude rescales uniformly. This assumption is untested for the off-shell loop. Adding that estimate in quadrature would require a model of its correlations with the other variations.
 
 # Verification
 

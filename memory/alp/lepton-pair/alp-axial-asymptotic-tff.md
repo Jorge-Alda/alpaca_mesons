@@ -319,3 +319,27 @@ All 5 unit tests pass:
 3. `test_singlet_rg_evolution_and_bali_benchmark`: verifies exact rational 2-loop exponent ratios $r_1^{(3,4,5)} = (2/3, 24/25, 30/23)$, exact QCD $\beta_1$ and 3-loop $\gamma_{A2}^s$, threshold monotonicity, and numerical reproduction of `Bali:2021qem` Eq. (5.80) for $\eta$ and $\eta'$.
 4. `test_massive_asymptotic_tff_symbolic_properties`: verifies symbolic properties (a)–(e) of `Messerli:2025rnv` Eq. (4.7).
 5. `test_massive_asymptotic_tff_numerical_crosschecks`: verifies `scipy.integrate.quad` evaluations of Eq. (4.7) against the closed-form $\mathcal{O}(s_1 s_2)$ coefficient $c_{11}(s_m, m_a)$, the massless limit Eq. (4.5), Bose symmetry, the symmetric deep-Euclidean limit $1/3$, the unequal fixed-$w$ Brodsky--Lepage formula at multiple $w$ values, and exact vanishing at $s_2 = 0$.
+
+## Singly virtual coefficient and asymptotic branch point
+
+The zero-external-mass, isospin-limit $\pi^0$ form factor in the degenerate, narrow-vector Hypothesis 3 prescription follows from [the mapping](alp-kampf-tff-mapping.md). The unevolved axial coefficient and massive branch-point formula follow from the derivation above [@Messerli:2025rnv]. The [sensitivity calculation](../../../scripts/derive_u3_vvp_coupling_sensitivity.py) takes the large-$Q^2$ limit at zero second virtuality and divides by the axial coefficient, giving
+
+$$
+F_{\pi^0\gamma^*\gamma}(-Q^2,0)
+=\frac{N_c}{12\pi^2f_\pi}\frac{M_V^2}{M_V^2+Q^2},\qquad
+\frac{\lim_{Q^2\to\infty}Q^2F_{\pi^0\gamma^*\gamma}(-Q^2,0)}{\bar F^{\pi^0}_{\rm asym}}
+=\frac{N_cM_V^2}{24\pi^2f_\pi^2},\qquad
+\bar F^{\pi^0}_{\rm asym}=2f_\pi.
+$$
+
+For $N_c=3$ and $M_V=0.77526\,\mathrm{GeV}$, the ratio is $0.880114$ for $f_\pi=0.093\,\mathrm{GeV}$ and $0.893127$ for $f_\pi=0.09232\,\mathrm{GeV}$. The comparison assumes the unevolved axial coefficient and has no dressing or singlet evolution. A dressed calculation or an evolved singlet contribution needs its own normalization comparison.
+
+For the massive asymptotic prescription,
+
+$$
+s_{\rm thr}^{\rm asym}=s_m-\frac{m_a}{2}\sqrt{4s_m-m_a^2}.
+$$
+
+At $m_a=1\,\mathrm{GeV}$, $\sqrt{s_{\rm thr}^{\rm asym}}=0.524695\,\mathrm{GeV}$ for $s_m=1.3\,\mathrm{GeV}^2$ and $0.618034\,\mathrm{GeV}$ for $s_m=1.5\,\mathrm{GeV}^2$. Both lie below $M_\rho$. The excess of $s_m$ above the lower bound $5m_a^2/4$, divided by that bound, is $4\%$ and $20\%$, respectively. At equality the branch point is $m_a^2/4$.
+
+Run `.venv/bin/python scripts/derive_u3_vvp_coupling_sensitivity.py` for the symbolic expressions and numerical values. The `--test` option checks both limits.

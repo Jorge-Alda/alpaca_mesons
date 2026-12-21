@@ -137,7 +137,7 @@ $$
 \kappa_3^{PV} = +\frac{f_\pi^2}{32\sqrt{2}\, d_m F_V}(1 + \delta_{\mathrm{BL}}), \qquad
 \kappa^{VVP} = +\frac{f_\pi^2 M_V^2}{16\, d_m F_V^2}(1 + \delta_A),
 $$
-and $\kappa_1^{VV}, d_{m0}$ are OZI-suppressed ($1/N_C$) double-trace couplings set to zero in the large-$N_C$ baseline (with their systematic uncertainty bounded by the physical $\eta, \eta' \to \gamma\gamma$ widths). At exact Brodsky--Lepage scaling ($\delta_{\mathrm{BL}} = 0$), $\delta_A = 0$, and leading $1/N_C$ ($\kappa_1^{VV} = d_{m0} = 0$), the coefficient simplifies to
+and $\kappa_1^{VV}, d_{m0}$ are OZI-suppressed ($1/N_C$) double-trace couplings set to zero in the large-$N_C$ baseline (the pole analysis varies $\kappa_1^{VV}$ and $\kappa_{13}^V$ separately). For the reference choice ($\delta_{\mathrm{BL}} = 0$), $\delta_A = 0$, and leading $1/N_C$ ($\kappa_1^{VV} = d_{m0} = 0$), the coefficient simplifies to
 $$
 B_{ij}^{\mathrm{double}}\Big|_{\delta_{\mathrm{BL}}=\delta_A=0,\,\mathrm{OZI}=0}
 = \frac{1}{f_a}\operatorname{tr}\!\big(T_i T_j \widehat c_q^A\big)\!\left[
@@ -157,13 +157,13 @@ Notice that the sum over $(i, j)$ automatically includes both diagonal channels 
 
    Converting `Kampf:2011ty`'s convention $\epsilon_{0123} = +1$ to the canonical convention $\epsilon^{0123} = +1$ flips the sign of every odd-parity coupling ($\kappa_i^{X,\mathrm{canon}} = -\kappa_i^{X,\mathrm{source}}$) while leaving all even-parity parameters ($f_\pi, F_V, d_m, d_{m0}, M_V, M_P$) unchanged.
 
-2. **Consistent $U(3)$ chiral equation of motion:**
+2. **Choice of singlet couplings**
    In `Kampf:2011ty`, the derivative operator $\nabla^\mu u_\mu$ present in `Ruiz-Femenia:2003jdx`'s original basis ($\mathcal{O}_{VJP}^1$ and $\mathcal{O}_{VVP}^1$) was eliminated in favor of $\mathcal{O}_{14}^V$ and $\mathcal{O}_2^{VV}$ using the **$SU(3)$ octet equation of motion** $\nabla^\mu u_\mu = \frac{i}{2}\big(\chi_- - \frac{1}{3}\langle\chi_-\rangle\big)$. In $U(3)$ chiral perturbation theory with a dynamical $\eta'$ (`Alda:2026nrd`), however, the exact leading-order equation of motion includes the $U(1)_A$ anomaly term proportional to $m_0^2$:
    $$
-   \nabla^\mu u_\mu = \frac{i}{2}\chi_- - \frac{2 i m_0^2}{3 f_a}\!\left(c_G - \operatorname{tr}\widehat c_q^A\right) a\,\mathbf{1}
+   \nabla^\mu u_\mu = \frac{i}{2}\chi_- + \frac{2 m_0^2}{3 f_a}\!\left(c_G - \operatorname{tr}\widehat c_q^A\right) a\,\mathbf{1}
    = -\frac{2 m_a^2}{f_a}\widehat c_q^A\, a.
    $$
-   Inserting bare $\chi_-$ into the EOM-reduced single-trace vector operators $\mathcal{O}_{14}^V$ and $\mathcal{O}_2^{VV}$ omits the anomaly term and introduces a large spurious $\mathcal{O}(N_C m_0^2 / M_V^2)$ distortion that flips the sign of the $\eta' \to \gamma\gamma$ pole residue. Restoring the exact $U(3)$ EOM substitution $\chi_- \to -2i\nabla^\mu u_\mu = +\frac{4 i m_a^2}{f_a}\widehat c_q^A a$ inside $\mathcal{O}_{14}^V$ and $\mathcal{O}_2^{VV}$ (equivalently working in `Ruiz-Femenia:2003jdx`'s pre-EOM derivative basis), while keeping the genuine quark-mass spurion $i\chi_- = -\frac{2 a}{f_a}\{\widehat c_q^P, \chi_0\}$ in the excited-pseudoscalar mass-mixing operator $i d_m\langle P\chi_-\rangle$ and in the OZI double-trace operators $\mathcal{O}_{13}^V, \mathcal{O}_1^{VV}$, removes this spurious term completely and yields positive, physically sized $\pi^0, \eta, \eta' \to \gamma\gamma$ pole residues.
+   The [reference mapping](alp-kampf-tff-mapping.md) assumes $c_3=d_2=0$ and uses $-2i\nabla^\mu u_\mu$ for the entire coefficients of $\mathcal{O}_{14}^V$ and $\mathcal{O}_2^{VV}$. Genuine quark-mass insertions in excited-pseudoscalar mixing and double-trace operators retain $\chi_-$. The octet constraint fixes only $d_1+8d_2$. The [fixed-OPE variation](u3-vvp-coupling-pole-sensitivity.md) shows why the distinction matters for $\eta'$.
 
 3. **Short-distance constraints (`Kampf:2011ty` Eq. (35)):**
    Matching the three-point $\langle VVP \rangle$ Green function and the chiral-limit pion transition form factor to the QCD operator product expansion yields (in canonical $\epsilon^{0123}=+1$):
@@ -216,7 +216,7 @@ A_i^{\mathrm{single}}
 \right].
 \end{aligned}
 $$
-At exact Brodsky--Lepage ($\delta_{\mathrm{BL}} = 0$) and leading $1/N_C$ ($\kappa_{13}^V = d_{m0} = 0$), only vector mass splitting ($M_i \neq M_V$) and the quark-mass-suppressed excited-pseudoscalar exchange survive:
+For the reference choice ($\delta_{\mathrm{BL}} = 0$) and leading $1/N_C$ ($\kappa_{13}^V = d_{m0} = 0$), only vector mass splitting ($M_i \neq M_V$) and the quark-mass-suppressed excited-pseudoscalar exchange survive:
 $$
 A_i^{\mathrm{single}}\Big|_{\delta_{\mathrm{BL}}=0,\,\mathrm{OZI}=0}
 = \frac{N_C (M_V^2 - M_i^2)}{4\pi^2 f_a F_V}\operatorname{tr}\!\big(T_i Q \widehat c_q^A\big)
@@ -347,8 +347,8 @@ which approaches $E_0(\infty; 1.0\,\mathrm{GeV}) \approx 0.858$ ($E_0(\infty; 2.
    = -\frac{\bar F_{\mathrm{asym}}^a(m_a; \mu)}{3}\int_0^1 \mathrm{d}u\,\frac{6 u (1-u)}{u s_1 + (1-u) s_2 - u(1-u) m_a^2}.
    $$
    Casting this into a subtracted double-spectral representation with continuum threshold $v = s_1' + s_2' \ge 2 s_m$ and boundary subtractions enforcing $F_{a\gamma^*\gamma^*}^{\mathrm{asym}}(s_1, 0) = F_{a\gamma^*\gamma^*}^{\mathrm{asym}}(0, s_2) = 0$ yields the boxed formula for $F_{a\gamma^*\gamma^*}^{\mathrm{asym}}(s_1, s_2)$ (`Messerli:2025rnv` Eq. (4.7)). Its properties are:
-   - **Zero low-energy contamination:** $F_{a\gamma^*\gamma^*}^{\mathrm{asym}}(s_1, s_2) = \mathcal{O}(s_1 s_2)$ near $(0,0)$, so it preserves $F_{a\gamma^*\gamma^*}(0,0)$ and all singly virtual slopes identically.
-   - **Exact leading-twist asymptotics:** For fixed virtuality asymmetry $w = (s_1 - s_2)/(s_1 + s_2) \in (-1, 1)$ at large $Q^2 = -(s_1 + s_2)/2$, it reproduces the exact leading-twist Brodsky--Lepage convolution for $\phi(u) = 6u(1-u)$, and in particular $\lim_{Q^2\to\infty} Q^2 F_{a\gamma^*\gamma^*}^{\mathrm{asym}}(-Q^2, -Q^2) = +\frac{1}{3}\bar F_{\mathrm{asym}}^a(m_a; \mu)$.
+   - **Real-photon normalization:** $F_{a\gamma^*\gamma^*}^{\mathrm{asym}}(s_1, s_2) = \mathcal{O}(s_1 s_2)$ near $(0,0)$, so it preserves $F_{a\gamma^*\gamma^*}(0,0)$ and all singly virtual slopes identically.
+   - **Exact leading-twist asymptotics:** For fixed virtuality asymmetry $w = (s_1 - s_2)/(s_1 + s_2) \in (-1, 1)$ at large $-(s_1 + s_2)$, it reproduces the exact leading-twist Brodsky--Lepage convolution for $\phi(u) = 6u(1-u)$, and in particular for equal virtualities $s_1=s_2=-Q^2$ gives $\lim_{Q^2\to\infty} Q^2 F_{a\gamma^*\gamma^*}^{\mathrm{asym}}(-Q^2, -Q^2) = +\frac{1}{3}\bar F_{\mathrm{asym}}^a(m_a; \mu)$.
    - **Analyticity threshold for the dilepton loop:** The square root $\sqrt{(v - 2s)^2 - 2 m_a^2 v + m_a^4}$ moves the onset of the asymptotic branch cut from $s_m$ down to
      $$
      s_{\mathrm{thr}}^{\mathrm{asym}}(s_m, m_a) = s_m - \frac{m_a}{2}\sqrt{4 s_m - m_a^2}.
@@ -357,14 +357,14 @@ which approaches $E_0(\infty; 1.0\,\mathrm{GeV}) \approx 0.858$ ($E_0(\infty; 2.
      $$
      s_m > \frac{5}{4} m_a^2.
      $$
-     Choosing $s_m = 1.5\,\mathrm{GeV}^2$ (varied over $[1.3, 1.9]\,\mathrm{GeV}^2$) satisfies this condition cleanly across the full chiral/resonance window $2 m_e < m_a \le 1.0\,\mathrm{GeV}$.
+     At $m_a=1\,\mathrm{GeV}$, $s_m=1.5$ and $1.3\,\mathrm{GeV}^2$ give branch points at about $0.62$ and $0.52\,\mathrm{GeV}$ in energy. Both overlap the resonance region. The lower choice is only $4\%$ above the bound. The bound excludes the extra two-line cut but does not suppress the real part of the loop.
 
 ---
 
 # Summary of physical limits and provenance
 
 - **Real-photon limit ($s_1 = s_2 = 0$):** Controlled entirely by $F^{\mathrm{contact}} + F^{\mathrm{single\text{-}V}} + F^{\mathrm{double\text{-}V}}$ ($F^{\mathrm{asym}}(0,0) = 0$); reproduces the exact chiral anomaly at $m_a \to 0$ when $\delta_A = \delta_{\mathrm{BL}}$.
-- **Singly virtual large-$Q^2$ limit ($s_1 = -Q^2 \to -\infty$, $s_2 = 0$):** Falls as $1/Q^2$ (Brodsky--Lepage scaling) via the $V'$-softened single-vector and double-vector exchanges.
+- **Singly virtual limit.** Softening gives the hadronic contribution a $1/Q^2$ falloff. For negligible external mass in the degenerate narrow-vector limit of Hypothesis 3 the coefficient relative to the unevolved axial prediction is $N_c M_V^2/(24\pi^2 f_\pi^2)\simeq0.88$ at $f_\pi=93\,\mathrm{MeV}$. Dressing changes the residues. The asymptotic term vanishes on the singly virtual axis, so it cannot restore this normalization or its singlet evolution. Using $E_0(\infty)$ in the doubly virtual term at virtualities near $s_m$ is a modelling assumption.
 - **Doubly virtual large-$Q^2$ limit ($s_1 = s_2 = -Q^2 \to -\infty$):** For $c_\gamma(\mu_{\mathrm{had}}) = 0$, the constant term vanishes identically, $F^{\mathrm{single\text{-}V}} + F^{\mathrm{double\text{-}V}}$ falls as $1/Q^4$, and $F^{\mathrm{asym}}$ reproduces the exact QCD OPE $+\frac{1}{3}\bar F_{\mathrm{asym}}^a(m_a; \mu)/Q^2$, guaranteeing ultraviolet convergence of the $a \to \ell^+\ell^-$ two-photon loop.
-- **Neutral-meson pole residues ($m_a \to m_{\pi^0}, m_\eta, m_{\eta'}$):** Reproduces the $\pi^0$ and $\eta$ transition form factors at $(0,0)$ and in the asymptotic regime (within $1\sigma$ for $\eta$ against `Messerli:2025rnv`), while the $\eta'$ normalization offset tracks the expected leading-order $U(3)$ singlet decay-constant / OZI ($\kappa_{13}^V, \kappa_1^{VV}$) systematic.
+- **Neutral poles.** The $\eta'$ deficit at $d_2=0$ is sensitive to the mass term and the vector spectrum. The comparison does not isolate a singlet decay constant.
 - **Underlying detailed derivation records:** [alp-kampf-tff-mapping.md](alp-kampf-tff-mapping.md), [alp-hard-current-ope.md](alp-hard-current-ope.md), [alp-axial-asymptotic-tff.md](alp-axial-asymptotic-tff.md), and [alp-doubly-virtual-tff-library.md](alp-doubly-virtual-tff-library.md).

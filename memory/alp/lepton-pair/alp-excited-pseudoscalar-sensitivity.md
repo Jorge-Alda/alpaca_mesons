@@ -81,9 +81,11 @@ Maximum relative shift on $F_{a\gamma^*\gamma^*}$ (across $1.20$ and $1.40\,\mat
 | $0.85$ | $0.6231$ | $1.3925$ | $1.3248$ | $-1.0547$ | $+0.6634$ | $-1.2069$ | $+0.7609$ |
 | $1.00$ | $1.1939$ | $2.8435$ | $2.5746$ | $-1.9286$ | $+0.9622$ | $-2.1160$ | $+1.0641$ |
 
-$^*$Near the destructive-interference zero crossing $F_{a\gamma\gamma}(0,0) = 0$ at $m_a^* = 0.626\,\mathrm{GeV}$, where the $\eta$-OZI uncertainty is already $98\text{--}153\%$ ([alp-gluophilic-lepton-pair-loop.md](alp-gluophilic-lepton-pair-loop.md)).
+$^*$Near the destructive-interference zero crossing $F_{a\gamma\gamma}(0,0) = 0$ at $m_a^* \simeq 0.63\,\mathrm{GeV}$, where the $\eta$-OZI uncertainty is already $98\text{--}153\%$ ([alp-gluophilic-lepton-pair-loop.md](alp-gluophilic-lepton-pair-loop.md)).
 
 ## 2. Isolated $\pi(1300)$ sensitivity vs physical channel split and degenerate width
+
+The constant complex widths below violate real analyticity below threshold. These scans measure sensitivity to the propagator choice. Only the narrow excited states enter the reference prediction (Hypothesis 2).
 
 ### (a) Varying ONLY $\pi(1300)$ ($M_{\pi(1300)} \in [1.20, 1.40]\,\mathrm{GeV}$, $\Gamma_{\pi(1300)} \in \{0, 0.2, 0.4, 0.6\}\,\mathrm{GeV}$)
 
@@ -126,7 +128,7 @@ Relative shifts [%] vs baseline `BL` ($M_P = 1.30\,\mathrm{GeV}$) + `Messerli:20
 | $0.85$ | $+2.0031$ | $+4.4062$ | $+4.1555$ | $+3.4473$ | $+3.9443$ | $-0.2979$ | $+3.6878$ | $+4.3619$ |
 | $1.00$ | $+2.3647$ | $+5.5382$ | $+4.9638$ | $+3.9127$ | $+4.3277$ | $-1.2521$ | $+4.2947$ | $+5.9294$ |
 
-Away from the $m_a^* = 0.626\,\mathrm{GeV}$ zero crossing, removing $P(1300)$ altogether ($M_P \to \infty$) changes $\Gamma(a\to\ell^+\ell^-)$ by $< 0.67\%$ for $m_a \le 0.40\,\mathrm{GeV}$ and by $+3.4\text{--}4.3\%$ for $m_a = 0.85\text{--}1.00\,\mathrm{GeV}$ (far below the $16\text{--}20\%$ $\eta$-OZI / $62\text{--}79\%$ $\eta'$-OZI singlet normalization uncertainty). Replacing `Messerli:2025rnv` Eq. (4.7) by the minimal two-vector-multiplet LMD+V OPE piece (`VMD+LMDV(0)`) shifts $\Gamma(a\to\ell^+\ell^-)$ by only an additional $0.001\text{--}0.4\%$ ($e$) and $0.3\text{--}1.6\%$ ($\mu$) relative to `No-P (BL)`.
+Away from the $m_a^* \simeq 0.63\,\mathrm{GeV}$ zero crossing, removing $P(1300)$ altogether ($M_P \to \infty$) changes $\Gamma(a\to\ell^+\ell^-)$ by $< 0.67\%$ at the tabulated masses $m_a \le 0.40\,\mathrm{GeV}$ and by $+3.45\text{--}4.33\%$ for $m_a = 0.85,1.00\,\mathrm{GeV}$ (far below the $16\text{--}20\%$ $\eta$-OZI / $62\text{--}79\%$ $\eta'$-OZI singlet normalization uncertainty). Replacing `Messerli:2025rnv` Eq. (4.7) by the minimal two-vector-multiplet LMD+V OPE piece (`VMD+LMDV(0)`) shifts $\Gamma(a\to\ell^+\ell^-)$ by only an additional $0.001\text{--}0.4\%$ ($e$) and $0.3\text{--}1.6\%$ ($\mu$) relative to `No-P (BL)`. The propagator factor $m_a^2/(M_P^2-m_a^2)$ reaches about $1.45$ at $1\,\mathrm{GeV}$ for $M_P=1.30\,\mathrm{GeV}$. The small shifts at lower masses give no uniform bound.
 
 ## 4. Neutral-meson pole-residue reduced amplitudes $\mathcal{A}_\ell$ vs `Messerli:2025rnv` Table 2
 
@@ -138,7 +140,7 @@ Away from the $m_a^* = 0.626\,\mathrm{GeV}$ zero crossing, removing $P(1300)$ al
 | $\eta'\to e^+e^-$ | $+46.1104 - 19.0403\,i$ | $0.12456$ | $+45.9192 - 18.9773\,i$ | $+45.8582 - 19.1627\,i$ | $+45.9441 - 19.1627\,i$ | $+46.76(24) - 18.87\,i$ |
 | $\eta'\to\mu^+\mu^-$ | $+2.8465 - 5.6783\,i$ | $0.04911$ | $+2.7770 - 5.6474\,i$ | $+2.7471 - 5.7148\,i$ | $+2.8294 - 5.7148\,i$ | $+3.11(13) - 5.63\,i$ |
 
-$^\dagger$LO $U(3)$ diagonalization gives $m_\eta = 0.4941\,\mathrm{GeV}$ vs physical $0.5479\,\mathrm{GeV}$. On $\pi^0$, $\eta$, and $\eta'$, removing $P(1300)$ shifts $\operatorname{Re}\mathcal{A}_\ell$ by only $-0.0016$ ($-0.02\%$), $+0.028$ ($+0.10\%$), and $-0.252$ ($-0.55\%$), respectively, and shifts $F_{\eta'\gamma\gamma}(0,0)$ from $0.2739$ to $0.2798\,\mathrm{GeV}^{-1}$ ($+2.17\%$).
+$^\dagger$LO $U(3)$ diagonalization gives $m_\eta = 0.4941\,\mathrm{GeV}$ vs physical $0.5479\,\mathrm{GeV}$. On $\pi^0$, $\eta$, and $\eta'$, removing $P(1300)$ shifts the electron modes’ $\operatorname{Re}\mathcal{A}_\ell$ by only $-0.0016$ ($-0.02\%$), $+0.028$ ($+0.10\%$), and $-0.252$ ($-0.55\%$), respectively, and shifts $F_{\eta'\gamma\gamma}(0,0)$ from $0.2739$ to $0.2798\,\mathrm{GeV}^{-1}$ ($+2.17\%$). For muons the real parts move from $-1.5382$ to $-1.5216$ for $\eta$ and from $2.8465$ to $2.7471$ for $\eta'$, changes of about $1.1\%$ and $3.5\%$ in magnitude. The latter result lies $2.8$ reference errors below the comparison value.
 
 # Verification
 

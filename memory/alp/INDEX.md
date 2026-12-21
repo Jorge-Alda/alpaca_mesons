@@ -19,4 +19,4 @@ ALP-specific records, organized by the final state or calculation method.
 - [Baryons](baryon/INDEX.md) — finite-mixing one-ALP couplings to the baryon octet at low energy.
 - [Shared decay notes](shared/INDEX.md) — conventions and numerical guidance used across ALP decay processes.
 - [Photon](photon/INDEX.md) — WZW/mixing invariant in Bauer's photon coefficient convention, canonical Levi-Civita dual/action matching, real-photon vector-conversion contribution, resonance null audit and amplitude completion plan.
-- [Lepton pairs](lepton-pair/INDEX.md) — source-resolved doubly virtual ALP transition form factor, hadronic cut constructions, unnormalized Passarino--Veltman two-photon loop evaluation, and gluophilic $a\to\ell^+\ell^-$ decay widths.
+- [Lepton pairs](lepton-pair/INDEX.md) — ALP dilepton decays and their dependence on the doubly virtual photon transition form factor.

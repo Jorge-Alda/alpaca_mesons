@@ -880,7 +880,7 @@ def derive_abstract_partial_fractions_eq35(use_u3_eom: bool = True) -> dict[str,
     B_ij_degP_BL = sp.cancel(B_ij_degP_general.subs(bl_subs))
     B_ij_degP_BL_degMV = sp.cancel(B_ij_degP_BL.subs({M_i: M_V, M_j: M_V}))
 
-    # Clean separated U(3)-EOM forms written directly in (U_a, Y_a) (no spurious Z_a terms!)
+    # Clean separated U(3)-EOM forms written directly in (U_a, Y_a) (under the chosen derivative-source prescription)
     A_i_u3_clean = (
         tr_Ti_Q_Ua * (N_C * (M_V**2 - M_i**2) / (8 * sp.pi**2 * F_V) + F**2 * delta_BL / F_V)
         - tr_Ti_Q_Ya * F**2 * (1 + delta_BL) / (2 * F_V * (M_P**2 - m_a**2))
@@ -998,7 +998,7 @@ def derive_abstract_partial_fractions_eq35(use_u3_eom: bool = True) -> dict[str,
 
 
 def spurious_bare_chi_shift() -> dict[str, sp.Expr]:
-    """Derive exact spurious difference Delta F = F^{bare-Y_a} - F^{U(3)-EOM} under Eq. (35)."""
+    """Derive the exact source-prescription difference Delta F = F^{bare-Y_a} - F^{U(3)-EOM} under Eq. (35)."""
     u3 = derive_abstract_partial_fractions_eq35(use_u3_eom=True)
     bare = derive_abstract_partial_fractions_eq35(use_u3_eom=False)
     tr_Ti_Q_Ua = sp.Symbol(r"\operatorname{tr}(T_i Q U_a)", real=True)
@@ -1160,7 +1160,7 @@ def meson_pole_residue_check() -> dict[str, dict[str, float]]:
         - WZW leading anomaly term: (N_C / (4 pi^2 F)) tr(Q^2 lambda_P)
         - U(3)-EOM degenerate M_V = 0.775 GeV, delta_BL = delta_A = 0, OZI = 0
         - U(3)-EOM physical split M_rho, M_omega, M_phi (ideal mixing theta_V = 0)
-        - Bare-Y_a diagnostic (exposing the spurious negative flip on eta')
+        - Bare-Y_a diagnostic (including the negative eta' value)
     """
     # Alda:2026nrd central fit (GeV^2 and GeV)
     chi_vec = np.array([2.0 * 6568e-6, 2.0 * 11740e-6, 2.0 * 235921e-6])
@@ -1568,7 +1568,7 @@ class TestKampfALPTFFMapping(unittest.TestCase):
         self.assertGreater(poles["etap"]["F_U3_degMV_GeV_inv"], 0.25)
         self.assertLess(poles["etap"]["F_U3_degMV_GeV_inv"], 0.45)
         self.assertGreater(poles["etap"]["F_U3_splitMV_GeV_inv"], 0.25)
-        # Confirm that bare-Y_a diagnostic flips eta' to a spurious negative value
+        # Confirm that bare-Y_a diagnostic flips eta' to a negative value
         self.assertLess(poles["etap"]["F_bare_degMV_GeV_inv"], -0.15)
 
 
@@ -1669,12 +1669,12 @@ def main() -> None:
     show("Real-photon limit F^{U(3)}(0, 0) (M_i = M_V, universal R_i, OZI = 0)", abs_res["F_00_u3_expected"])
     show("Difference F_00_u3_degMV - F_00_u3_expected", abs_res["diff_F_00_u3"])
 
-    # Step 5b: Diagnostic bare-Y_a spurious shift
-    print("--- Step 5b: Diagnostic spurious shift Delta F = F^{bare-Y_a} - F^{U(3)-EOM} ---")
+    # Step 5b: Diagnostic bare-Y_a source-prescription shift
+    print("--- Step 5b: Diagnostic source-prescription shift Delta F = F^{bare-Y_a} - F^{U(3)-EOM} ---")
     spurious = spurious_bare_chi_shift()
-    show("Spurious shift Delta A_i = A_i^{bare-Y_a} - A_i^{U(3)}", spurious["delta_A_i_spurious"])
-    show("Spurious shift Delta B_{ij} = B_{ij}^{bare-Y_a} - B_{ij}^{U(3)}", spurious["delta_B_ij_spurious"])
-    show("Spurious real-photon shift Delta F(0, 0) (M_i = M_V, universal R_i)", spurious["delta_F_00_spurious"])
+    show("Source-prescription shift Delta A_i = A_i^{bare-Y_a} - A_i^{U(3)}", spurious["delta_A_i_spurious"])
+    show("Source-prescription shift Delta B_{ij} = B_{ij}^{bare-Y_a} - B_{ij}^{U(3)}", spurious["delta_B_ij_spurious"])
+    show("Source-prescription real-photon shift Delta F(0, 0) (M_i = M_V, universal R_i)", spurious["delta_F_00_spurious"])
 
     # Step 6: Chiral pi^0 pole checks, low-m_a gluophilic limits, and Alda:2026nrd meson poles
     print("--- Step 6: Chiral-limit pi^0 checks (Kampf:2011ty Eqs. (36), (43)-(45)) ---")

@@ -35,7 +35,7 @@ f_+^{\mu\nu} = -2 e Q F_\gamma^{\mu\nu},
 $$
 with $Q = \operatorname{diag}(2/3, -1/3, -1/3)$, $U_a = -2 S / f_a$, $Y_a = 2\{c_q^{AP} + S, \chi\}/f_a$, and the leading-order $U(3)$ equation of motion
 $$
-\nabla^\mu u_\mu = \frac{i}{2}\chi_- - i a Z_a \mathbf{1}
+\nabla^\mu u_\mu = \frac{i}{2}\chi_- - a Z_a \mathbf{1}
 \iff Y_a + 2 m_a^2 U_a - 2 Z_a \mathbf{1} = 0,
 \qquad
 \widehat c_\gamma = c_\gamma(\mu_{\mathrm{had}}) + 2 N_C \operatorname{tr}[Q^2 S] = c_\gamma(\mu_{\mathrm{had}}) - N_C f_a \operatorname{tr}[Q^2 U_a].
@@ -51,12 +51,12 @@ with universal residues $R_i^{\mathrm{univ}} = F_V \operatorname{tr}(T_i Q)$ or 
 - Basis comparison and excited-pseudoscalar compatibility: [anomalous-rcht-bases-and-double-trace.md](../../extracts/Roig:2013baa/anomalous-rcht-bases-and-double-trace.md) and [tff-correlator-compatibility.md](../../extracts/Roig:2013baa/tff-correlator-compatibility.md) [@Roig:2013baa; @Ruiz-Femenia:2003jdx].
 - Previous eleven-operator ALP TFF baseline: [alp-doubly-virtual-tff.md](alp-doubly-virtual-tff.md) and [`scripts/derive_alp_doubly_virtual_tff.py`](../../../scripts/derive_alp_doubly_virtual_tff.py).
 
-## $U(3)$ vs $SU(3)$ equation-of-motion consistency
+## Extending the octet equation of motion to $U(3)$
 
-`Kampf:2011ty` eliminated $\nabla^\mu u_\mu$ from `Ruiz-Femenia:2003jdx`'s derivative operators $\mathcal{O}_{VJP}^1$ and $\mathcal{O}_{VVP}^1$ using the $SU(3)$ octet equation of motion $\nabla^\mu u_\mu = \frac{i}{2}(\chi_- - \frac{1}{N_F}\langle\chi_-\rangle)$, placing large $\mathcal{O}(N_C)$ short-distance pieces into $\mathcal{O}_{14}^V$ and $\mathcal{O}_2^{VV}$. In `Alda:2026nrd`'s $U(3)$ nonet ChPT, the exact LO equation of motion is instead $\nabla^\mu u_\mu = \frac{i}{2}\chi_- - i a Z_a \mathbf{1}$, with $Z_a \sim \mathcal{O}(m_0^2)$ even in the chiral limit $m_q = 0$.
+`Kampf:2011ty` eliminated $\nabla^\mu u_\mu$ from `Ruiz-Femenia:2003jdx`'s derivative operators $\mathcal{O}_{VJP}^1$ and $\mathcal{O}_{VVP}^1$ using the $SU(3)$ octet equation of motion $\nabla^\mu u_\mu = \frac{i}{2}(\chi_- - \frac{1}{N_F}\langle\chi_-\rangle)$, placing large $\mathcal{O}(N_C)$ short-distance pieces into $\mathcal{O}_{14}^V$ and $\mathcal{O}_2^{VV}$. In `Alda:2026nrd`'s $U(3)$ nonet ChPT, the exact LO equation of motion is instead $\nabla^\mu u_\mu = \frac{i}{2}\chi_- - a Z_a \mathbf{1}$, with $Z_a \sim \mathcal{O}(m_0^2)$ even in the chiral limit $m_q = 0$.
 
-- Contracting $\mathcal{O}_{14}^V$ and $\mathcal{O}_2^{VV}$ with bare $\chi_- = -i a Y_a$ misses the $-2 i a Z_a \mathbf{1}$ shift and injects a spurious $\mathcal{O}(N_C Z_a / M_V^2)$ contribution into $A_i$ and $B_{ij}$ (which flips the $\eta'$ pole residue $F_{\eta'\gamma\gamma}(0,0)$ to a negative value $\approx -0.35\,\mathrm{GeV}^{-1}$).
-- The $U(3)$-consistent prescription restores the pre-EOM derivative identity inside the two EOM-reduced single-trace vector operators $\mathcal{O}_{14}^V$ and $\mathcal{O}_2^{VV}$ by replacing
+- The octet constraint fixes $d_1+8d_2=8\kappa_2^{VV}$. The genuine $\chi_-$ term proportional to $d_2$ and the derivative term proportional to $d_1$ have different singlet matrix elements. The [coupling variation](u3-vvp-coupling-pole-sensitivity.md) keeps the octet constraint fixed.
+- For the reference calculation we choose $c_3=d_2=0$. We represent the full coefficients of $\mathcal{O}_{14}^V$ and $\mathcal{O}_2^{VV}$ by derivative sources, replacing
 $$
 \chi_- \longrightarrow \chi_-^{\mathrm{EOM}} \equiv -2 i \nabla^\mu u_\mu = +2 i m_a^2 a U_a,
 \qquad
@@ -83,7 +83,7 @@ The complete derivation is executed deterministically by SymPy in [`scripts/deri
 2. **Explicit Lorentz contraction:** Contract every retained operator ($\mathcal{O}_{12,13,14,16,17}^V$, $\mathcal{O}_{1,2,3,4}^{VV}$, $\mathcal{O}_3^{PV}$, $\mathcal{O}^{VVP}$, $\mathcal{O}_5^P$) explicitly over all 24 permutations of $(\mu,\nu,\alpha,\beta)$ in the ALP rest frame, normalize to $R^{\mathrm{canon}}$, and verify both electromagnetic Ward identities ($\varepsilon_1 \to q_1$, $\varepsilon_2 \to q_2$) on the unnormalized contractions.
 3. **Tree-level excited-$P$ exchange:** Solve the Euler--Lagrange equation for each neutral excited-pseudoscalar mode $P_k$ with mass $M_{P_k}$ and orthonormal diagonal generator $T_{P_k}$ ($\operatorname{tr}(T_{P_k} T_{P_l}) = \delta_{kl}$), retaining both arbitrary channel-split masses $(M_{P_1}, M_{P_2}, M_{P_3})$ and the degenerate limit $M_{P_k} = M_P$.
 4. **Basis dictionary:** Match the $U(3)$-EOM single-trace, $P$-decoupled coefficients of $W_i(s_1)$ and $W_i(s_1)W_j(s_2)$ directly against `ordered_numerators` of [`scripts/derive_alp_doubly_virtual_tff.py`](../../../scripts/derive_alp_doubly_virtual_tff.py) for independent $(U_a, Y_a)$.
-5. **Exact partial-fraction decomposition:** Substitute canonical `Kampf:2011ty` Eq. (35), apply $s W_i(s) = -R_i + M_i^2 W_i(s)$ to obtain $C_{\mathrm{UV}}$, $A_i^{U(3)}$, and $B_{ij}^{U(3)}$, and isolate the exact diagnostic shift $\Delta F_{\mathrm{spurious}} = F^{\mathrm{bare\text{-}Y_a}} - F^{U(3)\text{-EOM}}$.
+5. **Exact partial-fraction decomposition:** Substitute canonical `Kampf:2011ty` Eq. (35), apply $s W_i(s) = -R_i + M_i^2 W_i(s)$ to obtain $C_{\mathrm{UV}}$, $A_i^{U(3)}$, and $B_{ij}^{U(3)}$, and isolate the exact diagnostic shift $\Delta F_{\mathrm{bare}} = F^{\mathrm{bare\text{-}Y_a}} - F^{U(3)\text{-EOM}}$.
 6. **Benchmarks and pole residues:** Verify `Kampf:2011ty` Eqs. (36) and (43)--(45) on the chiral-limit $\pi^0$ pole, evaluate the $m_a \to 0$ purely gluophilic source profile, and compute $F_{P\gamma\gamma}(0,0)$ on `Alda:2026nrd`'s diagonalized $\pi^0, \eta, \eta'$ states.
 
 # Symbolic results
@@ -130,7 +130,7 @@ $$
 \mathcal{P}_a^{\mathrm{deg}}(m_a^2) = \frac{d_m Y_a + \frac{d_{m0}}{N_F}\operatorname{tr}(Y_a)\mathbf{1}}{M_P^2 - m_a^2}.
 $$
 
-## 3. Exact $U(3)$-EOM dictionary to $(c_i, d_i)$ of [alp-doubly-virtual-tff.md](alp-doubly-virtual-tff.md)
+## 3. Reference $U(3)$-EOM dictionary to $(c_i, d_i)$ of [alp-doubly-virtual-tff.md](alp-doubly-virtual-tff.md)
 
 Setting $\kappa_3^{PV} = \kappa^{VVP} = \kappa_5^P = \kappa_{13}^V = \kappa_1^{VV} = 0$ and inserting $Y_a^{\mathrm{EOM}} = -2 m_a^2 U_a$ in $\mathcal{O}_{14}^V$ and $\mathcal{O}_2^{VV}$ maps directly onto `Ruiz-Femenia:2003jdx`'s pre-EOM derivative basis for independent $(U_a, Y_a)$:
 $$
@@ -144,7 +144,7 @@ d_2 &= 0, &
 d_3 &= \kappa_3^{VV}.
 \end{aligned}}
 $$
-Under `Kampf:2011ty` Eq. (35), $c_1 - c_2 + c_5 = c_1 + c_2 - c_5 = c_3 = 0$, $c_5 - c_6 = -\frac{N_C M_V}{64\sqrt{2}\pi^2 F_V}$, $d_1 = \frac{N_C M_V^2}{64\pi^2 F_V^2} - \frac{F^2}{4 F_V^2} + \frac{4\sqrt{2} d_m \kappa_3^{PV}}{F_V}$, $d_2 = 0$, and $d_3 = \frac{N_C M_V^2}{64\pi^2 F_V^2} - \frac{F^2}{8 F_V^2} + \frac{4\sqrt{2} d_m \kappa_3^{PV}}{F_V}$ (reproducing `Ruiz-Femenia:2003jdx` identically at $\kappa_3^{PV} = 0$ while remaining free of spurious $\mathcal{O}(N_C Z_a)$ terms for all $Z_a \neq 0$).
+With this choice and `Kampf:2011ty` Eq. (35), $c_1 - c_2 + c_5 = c_1 + c_2 - c_5 = c_3 = 0$, $c_5 - c_6 = -\frac{N_C M_V}{64\sqrt{2}\pi^2 F_V}$, $d_1 = \frac{N_C M_V^2}{64\pi^2 F_V^2} - \frac{F^2}{4 F_V^2} + \frac{4\sqrt{2} d_m \kappa_3^{PV}}{F_V}$, $d_2 = 0$, and $d_3 = \frac{N_C M_V^2}{64\pi^2 F_V^2} - \frac{F^2}{8 F_V^2} + \frac{4\sqrt{2} d_m \kappa_3^{PV}}{F_V}$.
 
 ## 4. Exact $U(3)$-EOM partial-fraction decomposition under `Kampf:2011ty` Eq. (35)
 
@@ -179,7 +179,7 @@ A_i^{U(3)} = \operatorname{tr}(T_i Q U_a)\left[\frac{N_C(M_V^2 - M_i^2)}{8\pi^2 
 - 16\sqrt{2}\, \kappa_3^{PV}\operatorname{tr}\!\big(T_i Q \mathcal{P}_a(m_a^2)\big)
 - 8\sqrt{2}\, \kappa_{13}^V \operatorname{tr}(T_i Q)\operatorname{tr}(Y_a).
 $$
-With degenerate $M_{P_k} = M_P$ and $\kappa_3^{PV} = \frac{F^2}{32\sqrt{2} d_m F_V}(1 + \delta_{\mathrm{BL}})$, this separates cleanly with **zero spurious $\mathcal{O}(N_C Z_a)$ terms**:
+With degenerate $M_{P_k} = M_P$ and $\kappa_3^{PV} = \frac{F^2}{32\sqrt{2} d_m F_V}(1 + \delta_{\mathrm{BL}})$, this separates cleanly with **zero $\mathcal{O}(N_C Z_a)$ terms**:
 $$
 \boxed{\begin{aligned}
 A_i^{U(3)} &= \operatorname{tr}(T_i Q U_a)\left[\frac{N_C(M_V^2 - M_i^2)}{8\pi^2 F_V} + \frac{F^2 \delta_{\mathrm{BL}}}{F_V}\right]
@@ -252,7 +252,7 @@ Using $T_\rho = \operatorname{diag}(1,-1,0)/\sqrt{2}$, $T_\omega = \cos\theta_V 
 
 (The same table with $U_a \to Y_a$ gives $\operatorname{tr}(T_i Q Y_a)$ and $\operatorname{tr}(T_i T_j Y_a)$.) Because $\operatorname{tr}(T_i T_j) = \delta_{ij} = 0$ for $i \neq j$ and the $Z_a\mathbf{1}$ piece of $Y_a$ excites only $T_{P_3} = \mathbf{1}/\sqrt{3}$, all $Z_a$, $\kappa_1^{VV}$, and $d_{m0}$ terms vanish identically in the mixed channels $B_{\rho\omega}^{U(3)}$, $B_{\rho\phi}^{U(3)}$, and $B_{\omega\phi}^{U(3)}$, even for split $M_{P_k}$.
 
-### (d) Exact real-photon limit $F_{a\gamma\gamma}^{U(3)}(0, 0)$ and diagnostic bare-$Y_a$ spurious shift
+### (d) Exact real-photon limit $F_{a\gamma\gamma}^{U(3)}(0, 0)$ and diagnostic bare-$Y_a$ shift
 
 At $s_1 = s_2 = 0$, $M_i = M_V$, universal $R_i = F_V \operatorname{tr}(T_i Q)$, degenerate $M_P$, and OZI $= 0$, the $\pm\frac{2 F^2\delta_{\mathrm{BL}}}{M_V^2}\operatorname{tr}(Q^2 U_a)$ terms cancel identically and the excited-$P$ terms from $A_i^{U(3)}$ and $B_{ij}^{U(3)}$ combine into $(\delta_A - \delta_{\mathrm{BL}})$:
 $$
@@ -265,13 +265,13 @@ F_{a\gamma\gamma}^{U(3)}(0, 0)
 }
 $$
 - For $\delta_A = \delta_{\mathrm{BL}}$ (in particular $\delta_A = \delta_{\mathrm{BL}} = 0$), **all excited-pseudoscalar $P$ shifts cancel identically at $(s_1, s_2) = (0, 0)$ for all $m_a$ and all diagonal $Y_a$**, including the $m_a \to 0$ gluophilic limit $Y_a(0) = 2 Z_a(0)\mathbf{1}$, where $F_{a\gamma\gamma}^{U(3)}(0, 0)\big|_{m_a=0,\,\delta_A=\delta_{\mathrm{BL}}} = +\frac{\widehat c_\gamma(0)}{4\pi^2 f_a}$ reproduces the exact low-energy theorem without any resonance shift.
-- For auditability, the exact spurious difference between bare-$Y_a$ insertion in $\mathcal{O}_{14}^V, \mathcal{O}_2^{VV}$ and the $U(3)$-EOM prescription is
+- For auditability, the exact difference between bare-$Y_a$ insertion in $\mathcal{O}_{14}^V, \mathcal{O}_2^{VV}$ and the $U(3)$-EOM prescription is
 $$
-\Delta A_i^{\mathrm{spurious}} = \frac{N_C Z_a}{8\pi^2 F_V}\operatorname{tr}(T_i Q), \qquad
-\Delta B_{ij}^{\mathrm{spurious}} = Z_a\delta_{ij}\left[\frac{N_C M_V^2}{8\pi^2 F_V^2} - \frac{F^2(1 - \delta_{\mathrm{BL}})}{F_V^2}\right],
+\Delta A_i^{\mathrm{bare}} = \frac{N_C Z_a}{8\pi^2 F_V}\operatorname{tr}(T_i Q), \qquad
+\Delta B_{ij}^{\mathrm{bare}} = Z_a\delta_{ij}\left[\frac{N_C M_V^2}{8\pi^2 F_V^2} - \frac{F^2(1 - \delta_{\mathrm{BL}})}{F_V^2}\right],
 $$
 $$
-\Delta F_{\mathrm{spurious}}(0, 0)\Big|_{M_i=M_V} = Z_a\left[\frac{N_C}{4\pi^2 M_V^2} - \frac{2 F^2(1 - \delta_{\mathrm{BL}})}{3 M_V^4}\right].
+\Delta F_{\mathrm{bare}}(0, 0)\Big|_{M_i=M_V} = Z_a\left[\frac{N_C}{4\pi^2 M_V^2} - \frac{2 F^2(1 - \delta_{\mathrm{BL}})}{3 M_V^4}\right].
 $$
 
 ## 5. Chiral-limit $\pi^0$ benchmarks, low-$m_a$ gluophilic limit, and `Alda:2026nrd` meson pole residues
@@ -297,7 +297,7 @@ $$
 | $\eta$ | $0.49410$ | $-1.9871$ | $+0.2929$ | $+0.2703$ | $+0.2689$ | $+0.0508$ |
 | $\eta'$ | $0.95778$ | $-5.5478$ | $+0.3648$ | $+0.2593$ | $+0.2739$ | $-0.3535$ |
 
-The $U(3)$-EOM prescription removes the unphysical $\mathcal{O}(N_C Z_P / M_V^2)$ distortion completely and yields positive, physically sized $F_{\pi^0\gamma\gamma}(0,0)$, $F_{\eta\gamma\gamma}(0,0)$, and $F_{\eta'\gamma\gamma}(0,0)$ across the entire neutral nonet (with remaining $\eta'$ normalization sensitivity residing cleanly in the OZI / singlet decay-constant parameters $\kappa_{13}^V, \kappa_1^{VV}, d_{m0}$).
+At fixed LO mixing the mass term lowers the $\eta'$ value from $0.3648$ to $0.2593\,\mathrm{GeV}^{-1}$. Splitting the vector masses raises the latter by $5.6\%$. The bare column changes both single- and double-vector terms. Setting only $d_1=0$ at fixed $d_1+8d_2$ gives $0.1141\,\mathrm{GeV}^{-1}$ instead. A two-photon width determines the magnitude of the residue and cannot by itself determine its sign.
 
 # Verification summary
 
@@ -314,7 +314,7 @@ All 11 deterministic unit tests pass (10.2 s total; main derivation printout 9.8
 5. Exact $U(3)$-EOM dictionary ($c_3 = d_2 = 0$, $d_1 = 8\kappa_2^{VV}$, $d_3 = \kappa_3^{VV}$) matching [`scripts/derive_alp_doubly_virtual_tff.py`](../../../scripts/derive_alp_doubly_virtual_tff.py) and `Ruiz-Femenia:2003jdx` OPE at $\kappa_3^{PV} = 0$.
 6. Exact partial-fraction identity (vanishing $s_2 W_i(s_1)$ terms, full symbolic pole-reduction proof, rational-point evaluation) and Bose symmetry $F(s_1, s_2) = F(s_2, s_1)$.
 7. Exact UV constant cancellation $C_{\mathrm{UV}} = 0$ for $c_\gamma(\mu_{\mathrm{had}}) = 0$ and universal $R_i$ (both degenerate $M_P$ and split $M_{P_k}$), plus exact nonzero residual for $\Delta R_i \neq 0$.
-8. Exact clean separated $A_i^{U(3)}$, $B_{ij}^{U(3)}$, symmetric $1/Q^2$ tail $2\sum_i R_i A_i^{U(3)}$, absence of spurious $\mathcal{O}(N_C Z_a)$ terms, exact real-photon cancellation of excited-$P$ shifts at $\delta_A = \delta_{\mathrm{BL}}$ (all $m_a$ and $Y_a$), and exact vanishing of $Z_a, \kappa_1^{VV}, d_{m0}$ in mixed channels ($\rho\omega, \rho\phi, \omega\phi$) even for split $M_{P_k}$.
+8. Separated $A_i^{U(3)}$, $B_{ij}^{U(3)}$, symmetric $1/Q^2$ tail $2\sum_i R_i A_i^{U(3)}$, absence of $\mathcal{O}(N_C Z_a)$ terms, exact real-photon cancellation of excited-$P$ shifts at $\delta_A = \delta_{\mathrm{BL}}$ (all $m_a$ and $Y_a$), and exact vanishing of $Z_a, \kappa_1^{VV}, d_{m0}$ in mixed channels ($\rho\omega, \rho\phi, \omega\phi$) even for split $M_{P_k}$.
 9. Exact reproduction of `Kampf:2011ty` Eqs. (36), (43), (44), and (45) on the chiral-limit $\pi^0$ pole.
 10. Exact low-$m_a$ gluophilic identities ($Y_a(0) = 2 Z_a(0)\mathbf{1}$, $H_{\rho I}(0) = 0$, $E_{\rho I}(0) \neq 0$) and numerical $\widehat c_\gamma(0)/c_G$ checks.
-11. Numerical `Alda:2026nrd` $\pi^0, \eta, \eta'$ pole-residue audit confirming exact LO EOM and positive, physically sized $F_{P\gamma\gamma}(0,0)$ under $U(3)$-EOM vs the negative $\eta'$ flip in the bare-$Y_a$ diagnostic.
+11. Neutral-meson pole residues for the derivative and bare-spurion prescriptions.

@@ -22,7 +22,7 @@ Inputs consulted:
 Four quantitative failures occur when the low-energy construction is pushed beyond $m_a = 1.0\,\mathrm{GeV}$:
 
 1. **Breakdown of LO $U(3)$ ChPT and spurious $m_a^2/M_V^4$ sign flip:**
-   For a hadronic-scale purely gluophilic ALP ($c_q^{AP} = 0$, $c_\gamma(\mu_{\mathrm{had}}) = 0$), the no-mixing quark coupling decouples above $m_{\eta'}$ as $\widehat c_q^A = -\mathbb{M}_a^{-1}(C) \to -\frac{m_0^2}{3 m_a^2} c_G \mathbf{1} + \mathcal{O}(m_0^4 / m_a^4)$, so the rotated Wess--Zumino--Witten coupling $\widehat c_\gamma(m_a) = -2 N_C \operatorname{tr}(Q^2 \widehat c_q^A)$ falls as $1/m_a^2$. By contrast, the $\mathcal{O}(p^6)$ resonance-chiral derivative piece $+\frac{2 f_\pi^2 m_a^2}{f_a F_V^2}\operatorname{tr}(T_i T_j \widehat c_q^A)$ in the two-vector coefficient grows as $m_a^2$ relative to the anomaly:
+   The following extrapolation uses degenerate vectors, $\delta_{\mathrm{BL}}=\delta_A=0$ and assumes the [reference derivative prescription](alp-kampf-tff-mapping.md) with $d_2=0$. For a hadronic-scale purely gluophilic ALP ($c_q^{AP} = 0$, $c_\gamma(\mu_{\mathrm{had}}) = 0$), the no-mixing quark coupling decouples above $m_{\eta'}$ as $\widehat c_q^A = -\mathbb{M}_a^{-1}(C) \to -\frac{m_0^2}{3 m_a^2} c_G \mathbf{1} + \mathcal{O}(m_0^4 / m_a^4)$, so the rotated Wess--Zumino--Witten coupling $\widehat c_\gamma(m_a) = -2 N_C \operatorname{tr}(Q^2 \widehat c_q^A)$ falls as $1/m_a^2$. By contrast, the $\mathcal{O}(p^6)$ resonance-chiral derivative piece $+\frac{2 f_\pi^2 m_a^2}{f_a F_V^2}\operatorname{tr}(T_i T_j \widehat c_q^A)$ in the two-vector coefficient grows as $m_a^2$ relative to the anomaly:
    $$
    F_{a\gamma\gamma}(0,0)\Big|_{M_i=M_V,\,\mathrm{OZI}=0}
    = \frac{1}{f_a}\operatorname{tr}\!\big(Q^2 \widehat c_q^A\big)\!\left(-\frac{N_C}{2\pi^2} + \frac{2 f_\pi^2 m_a^2}{M_V^4}\right).
@@ -38,7 +38,7 @@ Four quantitative failures occur when the low-energy construction is pushed beyo
    $$
    s_m > \frac{5}{4} m_a^2.
    $$
-   At $s_m = 1.5\,\mathrm{GeV}^2$, this bound fails at $m_a \approx 1.10\,\mathrm{GeV}$. Raising $s_m$ artificially opens an unmodeled gap $[1.5\,\mathrm{GeV}^2, \frac{5}{4}m_a^2]$; physically, Eq. (4.7) relies on a soft-meson light-cone distribution amplitude ($m_a^2 < s_m$) that does not apply once $m_a$ itself becomes a hard scale.
+   At $m_a=1\,\mathrm{GeV}$ the default branch point already lies below $M_\rho$ at about $0.62\,\mathrm{GeV}$. At $s_m = 1.5\,\mathrm{GeV}^2$, this bound fails at $m_a \approx 1.10\,\mathrm{GeV}$. Raising $s_m$ artificially opens an unmodeled gap $[1.5\,\mathrm{GeV}^2, \frac{5}{4}m_a^2]$; physically, Eq. (4.7) relies on a soft-meson light-cone distribution amplitude ($m_a^2 < s_m$) that does not apply once $m_a$ itself becomes a hard scale.
 
 3. **New open single- and double-hadronic cuts inside $a \to \ell^+\ell^-$:**
    Above $1.0\,\mathrm{GeV}$, additional single-hadronic cuts ($\phi\gamma$, $K\bar K\gamma$, $\rho'\gamma$, $\omega'\gamma$, $\phi'\gamma$, $\eta\pi\pi\gamma$, $4\pi\gamma$) and double-hadronic cuts where $\sqrt{x} + \sqrt{y} < m_a$ ($\rho\rho, \rho\omega, \omega\omega$ above $\sim 1.55\,\mathrm{GeV}$; $K^*\bar K^*, \phi\omega$ above $\sim 1.8\,\mathrm{GeV}$; $\phi\phi$ above $2.04\,\mathrm{GeV}$) open inside the two-photon loop, followed by narrow charmonium ($\eta_c(1S), \eta_c(2S), J/\psi, \psi(2S)$) near $3.0\text{--}3.7\,\mathrm{GeV}$.
@@ -77,9 +77,9 @@ Four quantitative failures occur when the low-energy construction is pushed beyo
 
 | Mass regime | $(s_1, s_2)$ low/intermediate virtuality | $(s_1, s_2)$ high virtuality | External $m_a$ treatment | Expected control |
 |---|---|---|---|---|
-| $m_a \le 1.0\,\mathrm{GeV}$ | Pure-vector double-VMD + dispersive $\rho, \omega, \phi$ (no $P(1300)$) | `Messerli:2025rnv` Eq. (4.7) ($s_m \approx 1.5\,\mathrm{GeV}^2$) | Exact LO $U(3)$ `Alda:2026nrd` no-mixing | $\sim 1\text{--}2\%$ TFF shape; $\sim 16\text{--}20\%$ LO $U(3)$ OZI/$F_0$ |
-| $1.0 < m_a \lesssim 2.5\,\mathrm{GeV}$ | Analytic dispersive $V + V'$ ($\rho,\omega,\phi + \rho',\omega',\phi'$) fitted to $e^+e^-$ data | Subtracted perturbative quark-loop dispersion ($s_{\mathrm{thr}} \ge s_m$, removing $s_m > \frac{5}{4}m_a^2$) | Regulate the $\frac{m_a^2}{M_V^4}$ RChT growth (preventing the $1.78\,\mathrm{GeV}$ sign flip) and interpolate smoothly from damped light-meson mixing to pQCD | Model-dependent $\mathcal{O}(50\%\text{--}100\%)$ duality transition band |
-| $m_a \gtrsim 2.5\text{--}3.0\,\mathrm{GeV}$ | Exact $c, b$ triangles; dispersive $V$ for light quarks at $|s_i| \lesssim s_m$ | Perturbative quark triangles + two-loop $a \to g^*g^* \to \gamma^*\gamma^*$ (`Bauer:2020jbp`) | Perturbative EFT RG ($c_G \to c_q^A, c_\gamma, c_\ell$) + narrow $\eta_c(1S,2S)$ / $J/\psi$ poles near $3\text{--}3.7\,\mathrm{GeV}$ | $\sim 10\text{--}30\%$ away from $\eta_c, J/\psi$ resonances |
+| $m_a\le1\,\mathrm{GeV}$ | Hypothesis 2 with $P(1300)$, dispersive $\rho$ and dressed $\omega,\phi$ only for $m_a\ge0.75\,\mathrm{GeV}$ | `Messerli:2025rnv` Eq. (4.7) | LO $U(3)$ mixing | [Partial variations](alp-gluophilic-lepton-pair-loop.md) at the two upper points include $16$–$20\%$ ($\eta$) or $62$–$79\%$ ($\eta'$) |
+| $1.0 < m_a \lesssim 2.5\,\mathrm{GeV}$ | Analytic dispersive $V + V'$ ($\rho,\omega,\phi + \rho',\omega',\phi'$) fitted to $e^+e^-$ data | Subtracted perturbative quark-loop dispersion ($s_{\mathrm{thr}} \ge s_m$, removing $s_m > \frac{5}{4}m_a^2$) | Regulate the $\frac{m_a^2}{M_V^4}$ RChT growth (preventing the $1.78\,\mathrm{GeV}$ sign flip) and interpolate smoothly from damped light-meson mixing to pQCD | Unquantified |
+| $m_a \gtrsim 2.5\text{--}3.0\,\mathrm{GeV}$ | Exact $c, b$ triangles; dispersive $V$ for light quarks at $|s_i| \lesssim s_m$ | Perturbative quark triangles + two-loop $a \to g^*g^* \to \gamma^*\gamma^*$ (`Bauer:2020jbp`) | Perturbative EFT RG ($c_G \to c_q^A, c_\gamma, c_\ell$) + narrow $\eta_c(1S,2S)$ / $J/\psi$ poles near $3\text{--}3.7\,\mathrm{GeV}$ | Unquantified |
 
 ## Conjectured / open work required before numerical implementation above $1.0\,\mathrm{GeV}$
 
