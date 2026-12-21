@@ -2,7 +2,7 @@
 title: Numerical implementation of selected ALP vector-two-pseudoscalar widths
 status: numerical
 created: 2026-10-21
-updated: 2026-10-22
+updated: 2026-12-21
 bibtex_keys: [Alda:2026nrd, Ecker:1988te, Ecker:1989yg, Ruiz-Femenia:2003jdx]
 provenance: numerical-computation
 ---
@@ -71,19 +71,29 @@ prefactors; it must be propagated through both the standalone implementation
 and the library function. See the [strong amplitude record](alp-vpp-amplitude.md)
 for the complete coefficients and the explicit RChT conversion.
 
+# $s$-channel sign correction (2026-12-21)
+
+The first-principles Wick-contraction and $\omega\to\pi^+\pi^-\pi^0$
+crossing-symmetry audit in [the strong amplitude record](alp-vpp-amplitude.md)
+identified an erroneous minus sign in the $s$-channel odd-exchange prefactor.
+Both `scripts/implementation/alp_vpp_width.py` and
+`alpaca_chiral/vector_two_pseudoscalar.py` have been updated to use
+$+G_V/(\sqrt2f_\pi^2m_V)$ in the $s$-channel (giving the relative $(+1,+1,-1)$
+channel signs).
+
 # Verification and limits
 
-The focused convention tests in
-`scripts/implementation/test_alp_vpp_width.py` pass. They check that every
-external and internal pseudoscalar generator has trace norm two in both
-implementations and compare a pure crossed $d_2$ contribution against an
-independent trace evaluation in both the standalone calculator and library.
-For that cross-check, the library's charged-vector width is set to the
-standalone calculator's fitted width; the two interfaces otherwise retain
-their existing distinct width inputs (PDG widths in the library and shared fit
-widths in the standalone calculator). The invariant width derivation remains
-unchanged. Earlier checks covered forbidden states, the CP-conserving
-$K_SK_L$ projection, exchange of $P_1,P_2$, and a direct rest-frame
-polarization contraction, but were not rerun as part of this convention update.
-A production width has not been numerically benchmarked after the update. The
-result inherits the tree truncation and line-shape limitations stated above.
+All seven tests in `scripts/implementation/test_alp_vpp_width.py` pass under
+`.venv/bin/python -m unittest -v scripts.implementation.test_alp_vpp_width`.
+They verify that every external and internal pseudoscalar generator has trace
+norm two, compare a pure crossed $d_2$ contribution against an independent
+trace evaluation in both the standalone calculator and library, verify the
+corrected $s$-channel sign and exact $s\leftrightarrow t\leftrightarrow u$
+crossing symmetry for $\pi^0\to\omega\pi^+\pi^-$ (both for $d_1=d_3$ derivative
+couplings and $d_2$ mass-source couplings) in both implementations, and check
+complex $K_S/K_L$ mixing projections, forbidden equal-kaon channels, and
+selection rules. When `gvar` is absent from `.venv`, the library tests load
+`alpaca_chiral/vector_two_pseudoscalar.py` with lightweight LO stubs matching
+`alpaca_chiral/three_pseudoscalar.py`. The invariant width derivation remains
+unchanged. The result inherits the tree truncation and line-shape limitations
+stated above.

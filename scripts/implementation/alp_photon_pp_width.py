@@ -121,7 +121,7 @@ def build_photon_pp_amplitude(alp_mass, c_q_A, c_q_P, final_state, f_a, *,
                     for index, source, mass_source, source_squared, emitted, trace, factor in (
                         (0, 2*axial/f_a, -2*_anticommutator(pseudoscalar, chi)/f_a,
                          alp_mass**2, None, np.trace(internal@_commutator(first, second)),
-                         -g_v/(math.sqrt(2)*pion_constant**2)),
+                         g_v/(math.sqrt(2)*pion_constant**2)),
                         (1, -second/pion_constant, _anticommutator(second, chi)/pion_constant,
                          tree_masses[second_flavor]**2, second,
                          np.trace(internal@_commutator(first, axial)), math.sqrt(2)*g_v/(pion_constant*f_a)),

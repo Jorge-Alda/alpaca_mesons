@@ -62,16 +62,24 @@ def _wzw_scalar_coefficient(fa, axial, first, second, electric_charge):
     ``axial`` is Alda:2026nrd's no-mixing u,d,s axial matrix, and ``first``
     and ``second`` are outgoing physical meson generators. The six-term
     alternating trace and its sign follow the executable WZW derivation in
-    scripts/derive_wzw_alp_photon_two_pseudoscalar.py, with orientation +1.
+    scripts/derive_wzw_alp_photon_two_pseudoscalar.py with canonical
+    orientation = -1 (matching wzw-gamma3pi-contribution.md,
+    wzw-alp-photon-pp-amplitude.md, and alp-photon-pp-hypotheses-2-3.md).
     The amplitude multiplies epsilon(eps_gamma,p1,p2,k), with (+---) and
     epsilon^0123=+1. This leading anomalous contact has no Dalitz dependence.
     """
     charge = np.diag([2/3, -1/3, -1/3])
-    flavour = np.trace(charge @ (
-        axial @ first @ second + first @ second @ axial
-        + second @ axial @ first - axial @ second @ first
-        - second @ first @ axial - first @ axial @ second))
-    return complex(3*electric_charge*flavour/(12*math.pi**2*fa*F_PI**2))
+    flavour = _sum_flavour_coefficients((
+        np.trace(charge @ axial @ first @ second),
+        -np.trace(charge @ axial @ second @ first),
+        np.trace(charge @ first @ second @ axial),
+        -np.trace(charge @ second @ first @ axial),
+        np.trace(charge @ second @ axial @ first),
+        -np.trace(charge @ first @ axial @ second),
+    ))
+    if flavour == 0j:
+        return 0j
+    return complex(-3*electric_charge*flavour/(12*math.pi**2*fa*F_PI**2))
 
 
 def _prepare_photon_two_pseudoscalar_terms(ma: float, fa: float, couplings: ALPcouplings,
@@ -116,7 +124,7 @@ def _prepare_photon_two_pseudoscalar_terms(ma: float, fa: float, couplings: ALPc
             for invariant, source, mass_source, source_squared, emitted, trace, factor in (
                 (0, 2*axial/fa, -2*_anticommutator(pseudoscalar, chi)/fa,
                  ma**2, None, np.trace(internal@_commutator(first, second)),
-                 -g_v/(math.sqrt(2)*F_PI**2)),
+                 g_v/(math.sqrt(2)*F_PI**2)),
                 (1, -second/F_PI, _anticommutator(second, chi)/F_PI,
                  tree_masses[second_name]**2, second,
                  np.trace(internal@_commutator(first, axial)), math.sqrt(2)*g_v/(F_PI*fa)),

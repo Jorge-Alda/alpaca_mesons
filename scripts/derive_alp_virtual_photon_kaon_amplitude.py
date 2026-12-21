@@ -53,7 +53,7 @@ def derive():
                 first_mass, second_squared, first_outgoing))
     currents = (commutator(first_outgoing, second_outgoing),
                 commutator(first_outgoing, axial), commutator(second_outgoing, axial))
-    prefactors = (-even_coupling / (sp.sqrt(2) * pion_decay_constant**2),
+    prefactors = (even_coupling / (sp.sqrt(2) * pion_decay_constant**2),
                   sp.sqrt(2) * even_coupling / (pion_decay_constant * alp_scale),
                   -sp.sqrt(2) * even_coupling / (pion_decay_constant * alp_scale))
     pieces, exchanges = [], []
@@ -118,7 +118,7 @@ def derive():
             vector_terms = [sp.factor(exchange.subs(channel_substitution).subs(
                 {internal_vector: generator, internal_mass: mass_value}).doit())
                 for generator, mass_value in zip(generators, vector_masses)]
-            terms.append(sp.factor(sum(vector_terms)))
+            terms.append(sp.Add(*vector_terms))
             nonzero.append(tuple(index for index, term in enumerate(vector_terms) if term != 0))
         channel_terms.append(terms)
         allowed_vectors.append(nonzero)
@@ -160,6 +160,16 @@ class VirtualKaonTests(unittest.TestCase):
             for derived_piece, reference_piece in zip(virtual, real_piece[1:]):
                 self.assertEqual(sp.expand(derived_piece.subs(result['photon_squared'], 0).doit()
                                            - reference_piece.subs(replacements).doit()), 0)
+        def expand_traces(expression):
+            return sp.expand(expression.replace(
+                sp.Trace, lambda argument: sp.Trace(sp.expand(argument)).doit()))
+
+        for virtual_exchange, real_exchange, invariant in zip(
+                result['exchanges'], real['exchanges'],
+                (result['pair_squared'], result['first_squared'], result['second_squared'])):
+            difference = (virtual_exchange.subs(result['photon_squared'], 0)
+                          - real_exchange.subs(replacements)) * (invariant - result['internal_mass']**2)
+            self.assertEqual(expand_traces(difference), 0)
 
     def test_ward_and_original_operator_contractions(self):
         self.assertEqual(self.result['ward'], 0)

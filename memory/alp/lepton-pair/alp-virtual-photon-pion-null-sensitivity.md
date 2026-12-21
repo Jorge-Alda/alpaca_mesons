@@ -2,7 +2,7 @@
 title: Odd-fit null sensitivity of the virtual-photon ALP two-pion amplitude
 status: derived
 created: 2026-10-23
-updated: 2026-10-24
+updated: 2026-12-21
 bibtex_keys: [Alda:2026nrd, Ecker:1988te, Ruiz-Femenia:2003jdx, Messerli:2025rnv]
 provenance: analytical-derivation
 ---
@@ -34,14 +34,19 @@ direction represented by
 $$
 \delta c_1=\delta c_5=\alpha
 $$
-with $\delta c_2=\delta c_6=0$. Its scalar variation is
+with $\delta c_2=\delta c_6=0$. Its scalar variation (with the corrected
+$(+, +, -)$ channel prefactors aligned with
+[alp-photon-pp-amplitude.md](../photon-two-pseudoscalar/alp-photon-pp-amplitude.md)) is
 $$
 \delta\mathcal A=
--\frac{8\sqrt2 eG_Vy\alpha}{3M_Vf_af_\pi^2}
+\frac{8\sqrt2 eG_Vy\alpha}{3M_Vf_af_\pi^2}
 \left[\frac{2(c_d^A+2c_u^A)}{s-M_\rho^2}
-+(c_d^A-c_u^A)\left(\frac1{t-M_\rho^2}
+-(c_d^A-c_u^A)\left(\frac1{t-M_\rho^2}
 +\frac1{u-M_\rho^2}\right)\right].
 $$
+In the low-energy limit $s, t, u \to 0$, the $c_d^A$ terms cancel between the
+$s$-channel and crossed $t, u$ exchanges, leaving a numerator proportional to
+$6 c_u^A$, consistent with the leading $\pi^+\pi^-$ anomaly flavor structure.
 The common $\delta c_2=\delta c_5=\delta c_6$ direction, the $c_7$
 direction, and the $d_4$ direction project to zero, consistent with the
 shared fit-null relations. The VVP coefficient projection is zero, so
@@ -67,8 +72,7 @@ f_1(s,y)=\frac34\int_{-1}^{1}dz\,(1-z^2)\,\mathcal A(s,y,z),
 $$
 For the equal-profile null variation, only that constant term remains, so
 $$
-$$
-\delta f_1=-\frac{16\sqrt2 eG_Vcy\alpha}
+\delta f_1=\frac{16\sqrt2 eG_Vcy\alpha}
 {M_Vf_af_\pi^2(s-M_\rho^2)}.
 $$
 It is nonzero at $y\ne0$ and vanishes at $y=0$. Thus a chosen zero-null

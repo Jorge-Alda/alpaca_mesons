@@ -102,7 +102,7 @@ def derive():
         sp.Trace(internal_vector*commutator(first_outgoing,axial)),
         sp.Trace(internal_vector*commutator(second_outgoing,axial)))
     prefactors = (
-        -even_coupling/sp.sqrt(2)/(decay_constant**2
+        even_coupling/sp.sqrt(2)/(decay_constant**2
             *(pair_squared-internal_mass**2)),
         sp.sqrt(2)*even_coupling/(decay_constant*alp_scale
             *(first_squared-internal_mass**2)),
@@ -137,25 +137,122 @@ class RadiativeAmplitudeTests(unittest.TestCase):
         cls.result = derive()
 
     def test_alda_even_vertex_conversion(self):
-        # Derive the pair and crossed G_V currents directly from the
-        # vielbein product, independently of the assembled prefactors.
+        # Derive the s, t, u momentum-space G_V currents directly from the
+        # vielbein commutator [u_mu, u_nu] using outgoing (+i p_1, +i p_2)
+        # and incoming (-i p_a) Fourier phases, then contract with the
+        # photon field strength tensor to verify the (+, +, -) signs end-to-end.
         result = self.result
-        first_derivative, second_derivative, alp_derivative = sp.symbols(
-            'dP_1 dP_2 da')
+        first_momentum = sp.Matrix(1, 4, sp.symbols('p1_0:4'))
+        second_momentum = sp.Matrix(1, 4, sp.symbols('p2_0:4'))
+        photon_momentum = sp.Matrix(1, 4, sp.symbols('k_0:4'))
+        photon_polarization = sp.Matrix(1, 4, sp.symbols('eps_0:4'))
+        alp_momentum = photon_momentum + first_momentum + second_momentum
         first, second, axial = sp.symbols('lambda_1 lambda_2 c_q^A',
             commutative=False)
-        vielbein_first = -first_derivative*first/result['decay_constant']
-        vielbein_second = -second_derivative*second/result['decay_constant']
-        vielbein_alp = 2*alp_derivative*axial/result['alp_scale']
-        pair = sp.expand(vielbein_first*vielbein_second
-                         -vielbein_second*vielbein_first)
-        crossed = sp.expand(vielbein_first*vielbein_alp
-                            -vielbein_alp*vielbein_first)
-        self.assertEqual(pair.coeff(first_derivative).coeff(second_derivative),
-            sp.expand((first*second-second*first)/result['decay_constant']**2))
-        self.assertEqual(crossed.coeff(first_derivative).coeff(alp_derivative),
-            sp.expand(-2*(first*axial-axial*first)
-            /(result['decay_constant']*result['alp_scale'])))
+
+        # u_mu = -(d_mu Phi)/f_pi + (2/f_a) c_q^A d_mu a
+        # Fourier phases: outgoing P_1, P_2 -> +i p_1, +i p_2; incoming a -> -i p_a.
+        phase_first = sp.I
+        phase_second = sp.I
+        phase_alp = -sp.I
+        coeff_first = -phase_first / result['decay_constant']
+        coeff_second = -phase_second / result['decay_constant']
+        coeff_alp = 2 * phase_alp / result['alp_scale']
+
+        # Antisymmetric two-form coefficient multiplying [A, B] (q_A wedge q_B).
+        s_scalar = sp.simplify(coeff_first * coeff_second)
+        t_scalar = sp.simplify(coeff_first * coeff_alp)
+        u_scalar = sp.simplify(coeff_second * coeff_alp)
+        self.assertEqual(s_scalar, -1 / result['decay_constant']**2)
+        self.assertEqual(t_scalar, -2 / (result['decay_constant'] * result['alp_scale']))
+        self.assertEqual(u_scalar, -2 / (result['decay_constant'] * result['alp_scale']))
+
+        # Levi-Civita contraction of (q_A wedge q_B) with (k wedge eps_gamma),
+        # normalized against the reference tensor epsilon(eps_gamma, p_1, p_2, k).
+        reference_tensor = sp.Matrix.vstack(
+            photon_polarization, first_momentum, second_momentum, photon_momentum).det()
+        s_tensor = sp.Matrix.vstack(
+            first_momentum, second_momentum, photon_momentum, photon_polarization).det()
+        t_tensor = sp.Matrix.vstack(
+            first_momentum, alp_momentum, photon_momentum, photon_polarization).det()
+        u_tensor = sp.Matrix.vstack(
+            second_momentum, alp_momentum, photon_momentum, photon_polarization).det()
+        s_sign = sp.simplify(s_tensor / reference_tensor)
+        t_sign = sp.simplify(t_tensor / reference_tensor)
+        u_sign = sp.simplify(u_tensor / reference_tensor)
+        self.assertEqual((s_sign, t_sign, u_sign), (-1, -1, 1))
+
+        # Multiplying the momentum-space commutator coefficients by the tensor
+        # signs and G_V / sqrt(2) yields the exact (+, +, -) prefactors.
+        derived_prefactors = tuple(
+            sp.simplify(result['even_coupling'] / sp.sqrt(2) * scalar * sign)
+            for scalar, sign in ((s_scalar, s_sign), (t_scalar, t_sign), (u_scalar, u_sign))
+        )
+        expected_prefactors = (
+            sp.simplify(result['prefactors'][0] * (result['pair_squared'] - result['internal_mass']**2)),
+            sp.simplify(result['prefactors'][1] * (result['first_squared'] - result['internal_mass']**2)),
+            sp.simplify(result['prefactors'][2] * (result['second_squared'] - result['internal_mass']**2)),
+        )
+        self.assertEqual(derived_prefactors, expected_prefactors)
+
+    def test_chiral_limit_gamma_three_pion_crossing_symmetry(self):
+        # In the chiral limit with degenerate vector masses M_V and double-VMD
+        # couplings, pi^0 -> gamma pi^+ pi^- must be symmetric under s <-> t <-> u.
+        result = self.result
+        charge = sp.diag(sp.Rational(2, 3), -sp.Rational(1, 3), -sp.Rational(1, 3))
+        vector_decay, number_colors = sp.symbols('F_V N_c', positive=True)
+        pi_plus_out = sp.zeros(3)
+        pi_plus_out[1, 0] = sp.sqrt(2)
+        pi_minus_out = sp.zeros(3)
+        pi_minus_out[0, 1] = sp.sqrt(2)
+        # Identify incoming a with pi^0: (2/f_a) c_q^A = -(1/f_pi) diag(1, -1, 0).
+        axial_pi0 = -result['alp_scale'] / (2 * result['decay_constant']) * sp.diag(1, -1, 0)
+        coeffs = result['coefficients']
+        mv = result['normalization_mass']
+        dvmd = {
+            coeffs[0]: 0, coeffs[1]: 0, coeffs[2]: 0, coeffs[3]: 0, coeffs[4]: 0,
+            coeffs[5]: number_colors * mv / (64 * sp.sqrt(2) * sp.pi**2 * vector_decay),
+            coeffs[6]: 0,
+            coeffs[7]: number_colors * mv**2 / (64 * sp.pi**2 * vector_decay**2)
+                - result['decay_constant']**2 / (8 * vector_decay**2),
+            coeffs[8]: 0,
+            coeffs[9]: number_colors * mv**2 / (64 * sp.pi**2 * vector_decay**2),
+            coeffs[10]: 0,
+            result['alp_mass']: 0,
+            result['first_mass']: 0,
+            result['second_mass']: 0,
+            result['internal_mass']: mv,
+            result['charge']: charge,
+            result['photon_response']: vector_decay * charge / mv**2,
+            result['first_generator']: pi_plus_out.H,
+            result['second_generator']: pi_minus_out.H,
+            result['axial']: axial_pi0,
+            result['pseudoscalar']: sp.zeros(3),
+            result['mass']: sp.zeros(3),
+        }
+        # Complete orthonormal U(3) vector nonet.
+        nonet = [sp.diag(1, -1, 0) / sp.sqrt(2),
+                 sp.diag(1, 1, -2) / sp.sqrt(6),
+                 sp.eye(3) / sp.sqrt(3)]
+        for row in range(3):
+            for col in range(row + 1, 3):
+                sym_mat, anti_mat = sp.zeros(3), sp.zeros(3)
+                sym_mat[row, col] = sym_mat[col, row] = 1 / sp.sqrt(2)
+                anti_mat[row, col], anti_mat[col, row] = -sp.I / sp.sqrt(2), sp.I / sp.sqrt(2)
+                nonet.extend((sym_mat, anti_mat))
+        total = sp.S.Zero
+        for generator in nonet:
+            subs_gen = dict(dvmd)
+            subs_gen[result['internal_vector']] = generator
+            total += result['amplitude_coefficient'].subs(subs_gen).doit()
+        wzw_pi0 = -number_colors * result['electric_charge'] / (
+            12 * sp.pi**2 * result['decay_constant']**3)
+        s_inv, t_inv, u_inv = (result['pair_squared'],
+                               result['first_squared'],
+                               result['second_squared'])
+        expected = wzw_pi0 * (result['even_coupling'] / vector_decay) * (
+            s_inv / (mv**2 - s_inv) + t_inv / (mv**2 - t_inv) + u_inv / (mv**2 - u_inv))
+        self.assertEqual(sp.simplify(total - expected), 0)
 
     def test_original_fit_null_directions(self):
         self.assertEqual(self.result['null_projection'],sp.zeros(1,4))

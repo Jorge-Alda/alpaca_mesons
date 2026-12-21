@@ -75,7 +75,7 @@ def derive():
                 commutator(first_outgoing, axial), commutator(second_outgoing, axial))
     source_masses = (alp_mass, pion_mass, pion_mass)
     vector_squared_values = (pair_squared, first_squared, second_squared)
-    prefactors = (-even_coupling / (sp.sqrt(2) * pion_decay_constant**2),
+    prefactors = (even_coupling / (sp.sqrt(2) * pion_decay_constant**2),
                   sp.sqrt(2) * even_coupling / (pion_decay_constant * alp_scale),
                   -sp.sqrt(2) * even_coupling / (pion_decay_constant * alp_scale))
     flavour_traces, channel_numerators, exchanges = [], [], []

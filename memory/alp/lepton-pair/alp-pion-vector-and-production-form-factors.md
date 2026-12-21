@@ -2,7 +2,7 @@
 title: Pion vector form factor and ALP pion production partial wave
 status: mixed
 created: 2026-10-24
-updated: 2026-10-24
+updated: 2026-12-21
 bibtex_keys: [Messerli:2025rnv, Alda:2026nrd, GomezDumm:2013sib, Watson:1952ji, Omnes:1958hv]
 provenance: analytical-derivation
 ---
@@ -255,7 +255,7 @@ contractions above. For channel label $j=s,t,u$, set
 $$
 \begin{array}{c|c|c|c|c|c}
 j&p_j&r_j&m_j^2&C_j&(\mathcal U_j,\mathcal Y_j)\\ \hline
-s&-\dfrac{G_V}{\sqrt2 f_\pi^2}&s&m_a^2&
+s&+\dfrac{G_V}{\sqrt2 f_\pi^2}&s&m_a^2&
 [\lambda_+^\dagger,\lambda_-^\dagger]&(\mathcal U_a,\mathcal Y_a)\\[1mm]
 t&\dfrac{\sqrt2G_V}{f_\pi f_a}&t&m_\pi^2&
 [\lambda_+^\dagger,c_q^A]&(\mathcal U_{\pi^-},\mathcal Y_{\pi^-})\\[1mm]
@@ -414,7 +414,9 @@ reproduce the earlier fit-null projections, check the charged-pion
 flavor/isospin structure, and compare the logarithmic angular integral to
 direct quadrature. The checks were run with
 `.venv/bin/python scripts/derive_alp_virtual_photon_pion_amplitude.py --test`
-and passed. These checks validate the retained tree construction, not the
+and passed (6/6), following the $s$-channel prefactor sign alignment
+$p_s = +G_V/(\sqrt2 f_\pi^2)$ with [alp-photon-pp-amplitude.md](../photon-two-pseudoscalar/alp-photon-pp-amplitude.md)
+and [alp-virtual-photon-pion-null-sensitivity.md](alp-virtual-photon-pion-null-sensitivity.md). These checks validate the retained tree construction, not the
 missing anomalous term or rescattering. The separate two-pion-cut derivation
 fixes the partial-wave normalization and weight.
 

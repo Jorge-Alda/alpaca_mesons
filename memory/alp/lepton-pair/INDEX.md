@@ -2,7 +2,7 @@
 title: ALP lepton-pair memory index
 status: mixed
 created: 2026-10-23
-updated: 2026-12-20
+updated: 2026-12-21
 bibtex_keys: [Messerli:2025rnv, Alda:2026nrd, Bauer:2020jbp, Kampf:2011ty, Knecht:2001qf, Roig:2013baa, Ecker:1988te, Ecker:1989yg, Ruiz-Femenia:2003jdx, GomezDumm:2010ra, Hoferichter:2018kwz, Hoferichter:2023bjm, Hoferichter:2025lcz, Niecknig:2012sj, Bali:2021qem, Omnes:1958hv, ParticleDataGroup:2024cfk]
 provenance: assumption
 ---

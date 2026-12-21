@@ -108,7 +108,7 @@ def vector_two_pseudoscalar_amplitude(ma: float, fa: float, couplings: ALPcoupli
             for invariant, source, mass_source, source_mass_squared, trace, factor in (
                 (0, 2*axial/fa, -2*_anticommutator(pseudoscalar, chi)/fa,
                  ma**2, np.trace(internal @ _commutator(first, second)),
-                 -g_v/(math.sqrt(2)*F_PI**2*physical_vector_mass)),
+                 g_v/(math.sqrt(2)*F_PI**2*physical_vector_mass)),
                 (1, -second/F_PI,
                  _anticommutator(second, chi)/F_PI,
                  tree_masses[second_name]**2, np.trace(internal @ _commutator(first, axial)),

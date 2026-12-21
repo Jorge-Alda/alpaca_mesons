@@ -2,7 +2,7 @@
 title: Retained odd-resonance virtual-photon kaon production amplitude
 status: derived
 created: 2026-10-25
-updated: 2026-10-25
+updated: 2026-12-21
 bibtex_keys: [Alda:2026nrd, Ecker:1988te, Ecker:1989yg, Ruiz-Femenia:2003jdx, Messerli:2025rnv]
 provenance: analytical-derivation
 ---
@@ -96,7 +96,7 @@ nonzero $y$, rather than attaching a form factor to the real-photon result.
    \begin{aligned}
    \mathcal A^{\rm odd}_{aK\bar K\gamma^*}
    =\sum_R\Bigg[&
-   -\frac{G_V\mathcal H_R(a;s,y)
+   +\frac{G_V\mathcal H_R(a;s,y)
    \operatorname{tr}(T_R[\lambda_1^\dagger,\lambda_2^\dagger])}
    {\sqrt2f_\pi^2(s-M_R^2+i0)}\\
    &+\frac{\sqrt2G_V\mathcal H_R(P_2;t,y)

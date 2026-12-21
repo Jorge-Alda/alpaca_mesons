@@ -210,7 +210,7 @@ def build_vpp_amplitude(alp_mass, c_q_A, c_q_P, final_state, f_a, *, g_v,
                     for invariant, source, mass_source, source_mass_squared, trace, factor in (
                         (0, 2*axial/f_a, -2*_anticommutator(pseudoscalar, chi)/f_a,
                          alp_mass**2, np.trace(internal @ _commutator(first, second)),
-                         -g_v/(math.sqrt(2)*pion_constant**2*physical_vector_mass)),
+                         g_v/(math.sqrt(2)*pion_constant**2*physical_vector_mass)),
                         (1, -second/pion_constant,
                          _anticommutator(second, chi)/pion_constant,
                          tree_masses[second_flavor]**2, np.trace(internal @ _commutator(first, axial)),

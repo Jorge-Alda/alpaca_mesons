@@ -75,7 +75,7 @@ def derive():
                 commutator(second_outgoing, axial))
     denominators = (pair_squared - rho_mass**2, first_squared - rho_mass**2,
                     second_squared - rho_mass**2)
-    prefactors = (-even_coupling / (sp.sqrt(2) * decay_constant**2),
+    prefactors = (even_coupling / (sp.sqrt(2) * decay_constant**2),
                  sp.sqrt(2) * even_coupling / (decay_constant * alp_scale),
                  -sp.sqrt(2) * even_coupling / (decay_constant * alp_scale))
     exchange_projections = []

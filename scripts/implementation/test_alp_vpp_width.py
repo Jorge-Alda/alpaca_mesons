@@ -1,6 +1,10 @@
-"""Alda normalization and mass-source checks for the strong VPP calculation."""
+"""Alda normalization, mass-source, and crossing-symmetry checks for VPP."""
 from dataclasses import replace
+import importlib.util
 import math
+import pathlib
+import sys
+import types
 import unittest
 from unittest.mock import patch
 
@@ -8,15 +12,65 @@ import numpy as np
 
 from . import alp_vpp_width as implementation
 from .alp_vv_width import read_preliminary_fit_parameters
-from alpaca_chiral import vector_two_pseudoscalar as library
+
+HAS_GVAR = importlib.util.find_spec('gvar') is not None
+if HAS_GVAR:
+    from alpaca_chiral import vector_two_pseudoscalar as library
+else:
+    library = None
+
+
+def _load_library_module_for_test(generators, masses_map, quark_masses_diag):
+    """Return alpaca_chiral.vector_two_pseudoscalar, using lightweight stubs if gvar is absent."""
+    if library is not None:
+        return library, None
+    repo_root = pathlib.Path(__file__).resolve().parents[2]
+    pkg = types.ModuleType('alpaca_chiral')
+    pkg.__path__ = [str(repo_root / 'alpaca_chiral')]
+    pseudoscalar_diag = types.ModuleType('alpaca_chiral.pseudoscalar_diag')
+    pseudoscalar_diag.ALPcouplings = object
+    pseudoscalar_diag._no_mixing_couplings = lambda couplings, ma: None
+    pseudoscalar_diag.cqV_no_mixing = lambda couplings, ma: np.zeros((3, 3), dtype=complex)
+    pseudoscalar_diag.fit_results = {
+        'B0mu': quark_masses_diag[0],
+        'B0md': quark_masses_diag[1],
+        'B0ms': quark_masses_diag[2],
+        'm02': 0.8**2,
+        'B0mq': np.diag(quark_masses_diag),
+    }
+    pseudoscalar_diag.mass_sol = lambda bmu, bmd, bms, m02: (
+        np.array([bmu + bmd, (bmu + bmd + 4 * bms) / 3, m02]), np.eye(3))
+    three_pseudoscalar = types.ModuleType('alpaca_chiral.three_pseudoscalar')
+    three_pseudoscalar.F_PI = 0.093
+    three_pseudoscalar._pseudoscalars = lambda: {
+        name: (masses_map[name], gen.conj().T) for name, gen in generators.items()
+    }
+    vector_inputs = types.ModuleType('alpaca_chiral.vector_inputs')
+    vector_inputs._read_vector_inputs = lambda: None
+    injected = {
+        'alpaca_chiral': pkg,
+        'alpaca_chiral.pseudoscalar_diag': pseudoscalar_diag,
+        'alpaca_chiral.three_pseudoscalar': three_pseudoscalar,
+        'alpaca_chiral.vector_inputs': vector_inputs,
+    }
+    spec = importlib.util.spec_from_file_location(
+        'alpaca_chiral.vector_two_pseudoscalar',
+        repo_root / 'alpaca_chiral' / 'vector_two_pseudoscalar.py',
+    )
+    module = importlib.util.module_from_spec(spec)
+    with patch.dict(sys.modules, injected):
+        spec.loader.exec_module(module)
+    return module, injected
 
 
 class VPPConventionTests(unittest.TestCase):
     """Check generator norms and a pure d2 amplitude against the trace formula."""
 
     def test_alda_generator_norms(self):
-        for generators, _ in (implementation._meson_inputs(implementation.EPSILON_K),
-                              library._meson_inputs()):
+        generator_sets = [implementation._meson_inputs(implementation.EPSILON_K)[0]]
+        if library is not None:
+            generator_sets.append(library._meson_inputs()[0])
+        for generators in generator_sets:
             for name, generator in generators.items():
                 with self.subTest(name=name):
                     self.assertAlmostEqual(np.trace(generator.conj().T @ generator).real, 2.)
@@ -50,17 +104,104 @@ class VPPConventionTests(unittest.TestCase):
                              *(-8*mass_trace)/(virtuality-mass**2+1j*mass*width))
         self.assertGreater(abs(expected), 0.)
         np.testing.assert_allclose(amplitude(s, t)[0], expected, rtol=1e-13)
+        masses_map = {name: meson.mass for name, meson in implementation._MESONS.items()}
+        lib_mod, _ = _load_library_module_for_test(
+            generators, masses_map, np.diag(fitted.quark_mass_matrix).real)
         library_fit = dict(vector_generators=fitted.vector_generators,
                            vector_masses=fitted.vector_masses,
                            quark_mass_matrix=fitted.quark_mass_matrix,
                            odd_coefficients=fitted.odd_coefficients,
                            even_parameters={**fitted.even_parameters, 'G_V_GeV': .065})
-        with patch.object(library, '_read_vector_inputs', return_value=library_fit), \
-             patch.object(library, '_no_mixing_couplings', return_value=(axial, zero, zero)), \
-             patch.object(library, 'cqV_no_mixing', return_value=zero):
-            library_amplitude = library.vector_two_pseudoscalar_amplitude(
+        with patch.object(lib_mod, '_read_vector_inputs', return_value=library_fit), \
+             patch.object(lib_mod, '_no_mixing_couplings', return_value=(axial, zero, zero)), \
+             patch.object(lib_mod, 'cqV_no_mixing', return_value=zero):
+            library_amplitude = lib_mod.vector_two_pseudoscalar_amplitude(
                 1.5, 1000., None, 'omega', 'pi+', 'pi-')
         np.testing.assert_allclose(library_amplitude(s, t)[0], expected, rtol=1e-13)
+
+    def test_s_channel_sign_and_omega_three_pion_crossing_symmetry(self):
+        """Verify +s/+t/-u signs and exact s <-> t <-> u crossing via pi^0 -> omega pi^+ pi^-."""
+        fitted = read_preliminary_fit_parameters()
+        f_pi = 0.093
+        f_a = 1000.
+        g_v = 0.065
+        m_omega = 0.78266
+        m_rho = 0.775
+        gamma_rho = 0.1491
+        generators, tree_masses = implementation._meson_inputs(implementation.EPSILON_K)
+        m_pi = tree_masses['pi+']
+        chi_iso = np.diag([m_pi**2, m_pi**2, m_pi**2]).astype(complex)
+        t_omega = np.diag([1., 1., 0.]) / math.sqrt(2)
+        t_rho0 = np.diag([1., -1., 0.]) / math.sqrt(2)
+        t_phi = np.diag([0., 0., 1.])
+        lam_pi0 = np.diag([1., -1., 0.]).astype(complex)
+        # Incoming pi^0 source mapping: 2 c_q^A / f_a = -lam_pi0 / f_pi, -2{c_q^P,chi}/f_a = +{lam_pi0,chi}/f_pi.
+        c_pi0 = -f_a / (2 * f_pi) * lam_pi0
+        iso_fit = replace(
+            fitted,
+            vector_generators={'rho0': t_rho0, 'omega': t_omega, 'phi': t_phi},
+            vector_masses={'rho0': m_rho, 'omega': m_omega, 'phi': 1.019461},
+            even_parameters={**fitted.even_parameters, 'm_rho_GeV': m_rho},
+            shared_total_widths={
+                **fitted.shared_total_widths,
+                'rho0': gamma_rho, 'rhoplus': gamma_rho,
+            },
+            quark_mass_matrix=chi_iso,
+        )
+        m_a = 1.5
+        s_val, t_val = 0.35, 0.92
+        masses_map = {name: meson.mass for name, meson in implementation._MESONS.items()}
+        lib_mod, _ = _load_library_module_for_test(
+            generators, masses_map, np.array([m_pi**2 / 2, m_pi**2 / 2, m_pi**2 / 2]))
+
+        # Case 1 (d1=1, d2=0, d3=1): m_X^2 cancels in d1*m_X^2 - d3*(m_X^2 - m_omega^2 - r^2) = m_omega^2 + r^2,
+        # so the amplitude is identically s <-> t <-> u symmetric at any m_a > m_omega + 2 m_pi.
+        # Case 2 (d1=0, d2=1, d3=0): pure mass-source d2 term, also identically s <-> t <-> u symmetric.
+        for label, odd_coeffs, axial, pseudoscalar, numerator_fn in (
+            ('derivative_d1_eq_d3', dict(d1=1., d2=0., d3=1., d4=0.), c_pi0, np.zeros((3, 3)),
+             lambda r2: 8 * g_v * (m_omega**2 + r2) / (f_pi**3 * m_omega)),
+            ('mass_source_d2', dict(d1=0., d2=1., d3=0., d4=0.), c_pi0, c_pi0,
+             lambda r2: 64 * g_v * m_pi**2 / (f_pi**3 * m_omega)),
+        ):
+            with self.subTest(case=label):
+                case_fit = replace(iso_fit, odd_coefficients=odd_coeffs)
+                amp = implementation.build_vpp_amplitude(
+                    m_a, axial, pseudoscalar, ('omega', 'pi+', 'pi-'), f_a,
+                    g_v=g_v, fit_parameters=case_fit)
+                u_val = m_a**2 + sum(m * m for m in amp.masses) - s_val - t_val
+                # Check s <-> t <-> u crossing symmetry directly on the callable amplitude:
+                f_stu = amp(s_val, t_val)[0]
+                f_tsu = amp(t_val, s_val)[0]
+                f_ust = amp(u_val, s_val)[0]
+                np.testing.assert_allclose(f_stu, f_tsu, rtol=1e-13)
+                np.testing.assert_allclose(f_stu, f_ust, rtol=1e-13)
+                pole = m_rho**2 - 1j * m_rho * gamma_rho
+                expected = sum(numerator_fn(r2) / (r2 - pole) for r2 in (s_val, t_val, u_val))
+                np.testing.assert_allclose(f_stu, expected, rtol=1e-13)
+
+                # Verify alpaca_chiral.vector_two_pseudoscalar matches the same crossing-symmetric result
+                # (with matched rho0/rho+ widths).
+                library_fit = dict(
+                    vector_generators=case_fit.vector_generators,
+                    vector_masses=case_fit.vector_masses,
+                    quark_mass_matrix=case_fit.quark_mass_matrix,
+                    odd_coefficients=case_fit.odd_coefficients,
+                    even_parameters={**case_fit.even_parameters, 'G_V_GeV': g_v},
+                )
+                with patch.object(lib_mod, '_read_vector_inputs', return_value=library_fit), \
+                     patch.object(lib_mod, '_no_mixing_couplings',
+                                  return_value=(axial, pseudoscalar, np.zeros((3, 3)))), \
+                     patch.object(lib_mod, 'cqV_no_mixing', return_value=np.zeros((3, 3))):
+                    lib_amp = lib_mod.vector_two_pseudoscalar_amplitude(
+                        m_a, f_a, None, 'omega', 'pi+', 'pi-')
+                # Note: alpaca_chiral uses fixed PDG rho0 width 0.1474 and rho+ width 0.1491;
+                # compare against exact analytic sum with those widths.
+                pole_s = m_rho**2 - 1j * m_rho * 0.1474
+                pole_tu = m_rho**2 - 1j * m_rho * 0.1491
+                expected_lib = (numerator_fn(s_val) / (s_val - pole_s)
+                                + numerator_fn(t_val) / (t_val - pole_tu)
+                                + numerator_fn(u_val) / (u_val - pole_tu))
+                np.testing.assert_allclose(lib_amp(s_val, t_val)[0], expected_lib, rtol=1e-13)
 
 
 class VPPNeutralKaonTests(unittest.TestCase):

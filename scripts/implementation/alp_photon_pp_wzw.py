@@ -17,11 +17,12 @@ from alpaca_chiral.photon_two_pseudoscalar import _canonical_meson_name
 from alpaca_chiral.pseudoscalar_diag import ALPcouplings
 from alpaca_chiral.three_pseudoscalar import F_PI, _pseudoscalars
 from alpaca_chiral.vector_inputs import _read_vector_inputs
+from alpaca_chiral.vector_two_pseudoscalar import _sum_flavour_coefficients
 
 
 def photon_two_pseudoscalar_wzw_amplitude(
         ma: float, fa: float, couplings: ALPcouplings,
-        meson_1: str, meson_2: str, *, orientation: int = 1) -> complex:
+        meson_1: str, meson_2: str, *, orientation: int = -1) -> complex:
     """Return the no-mixing WZW scalar coefficient in GeV^-3.
 
     The invariant amplitude is epsilon(eps_gamma,p1,p2,k) times the
@@ -41,9 +42,14 @@ def photon_two_pseudoscalar_wzw_amplitude(
     mesons use the fitted physical generators, and KS/KL use the same
     complex kaon projections as the library, including epsilon_K.
 
-    ``orientation=+1`` selects the explicit common WZW orientation of the
-    derivation record. It is a sign convention, independent of the epsilon
-    tensor convention, and must be matched when combining odd amplitudes.
+    ``orientation=-1`` selects the matched canonical WZW orientation of
+    memory/rcht/odd-parity/wzw-gamma3pi-contribution.md,
+    memory/alp/photon-two-pseudoscalar/wzw-alp-photon-pp-amplitude.md, and
+    memory/alp/photon-two-pseudoscalar/alp-photon-pp-hypotheses-2-3.md,
+    giving A_WZW = -N_c e / (12 pi^2 f_a f_pi^2) F(Q; c_q^A_hat, l1^dag, l2^dag)
+    and A_WZW(pi^0 -> gamma pi^+ pi^-) = -N_c e / (12 pi^2 f_pi^3). It is a
+    sign convention, independent of the epsilon tensor convention, and must
+    be matched when combining odd amplitudes.
     The retained approximation is tree level, first order in 1/fa, and
     leading anomalous chiral order. Loops and rescattering are omitted.
     """
@@ -60,10 +66,16 @@ def photon_two_pseudoscalar_wzw_amplitude(
         [0, down_axial[1, 0], down_axial[1, 1]],
     ], dtype=complex)
     charge = np.diag([2/3, -1/3, -1/3])
-    flavour = np.trace(charge @ (
-        axial @ first @ second + first @ second @ axial
-        + second @ axial @ first - axial @ second @ first
-        - second @ first @ axial - first @ axial @ second))
+    flavour = _sum_flavour_coefficients((
+        np.trace(charge @ axial @ first @ second),
+        -np.trace(charge @ axial @ second @ first),
+        np.trace(charge @ first @ second @ axial),
+        -np.trace(charge @ second @ first @ axial),
+        np.trace(charge @ second @ axial @ first),
+        -np.trace(charge @ first @ axial @ second),
+    ))
+    if flavour == 0j:
+        return 0j
     electric_charge = math.sqrt(4*math.pi*_read_vector_inputs()['alpha_em'])
     return complex(orientation*3*electric_charge*flavour
                    / (12*math.pi**2*fa*F_PI**2))

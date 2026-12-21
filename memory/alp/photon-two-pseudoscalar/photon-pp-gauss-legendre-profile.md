@@ -2,7 +2,7 @@
 title: Gauss-Legendre profile for charged kaon and pion radiative decays
 status: numerical
 created: 2026-10-22
-updated: 2026-10-22
+updated: 2026-12-21
 bibtex_keys: []
 provenance: numerical-computation
 ---
@@ -10,13 +10,16 @@ provenance: numerical-computation
 # Assumptions and inputs
 
 This profile measures the production `alpaca_chiral` Gauss–Legendre width for
-$a\to\gamma\pi^+\pi^-$ and $a\to\gamma K^+K^-$. Both use $m_a=1.5$ GeV,
+$a\to\gamma\pi^+\pi^-$ and $a\to\gamma K^+K^-$ (including the coherent WZW
+contact with canonical orientation $-1$ and the corrected $s$-channel vector
+sign). Both use $m_a=1.5$ GeV,
 $f_a=100$ GeV, the same deterministic ALP coupling object
 `coupling_inputs()[0]` from `scripts/benchmark_photon_pp_quadrature.py`, and
 the production defaults `order=16` and `epsrel=10^{-5}`. The amplitude and
-width conventions are given in the [amplitude](alp-photon-pp-amplitude.md)
-and [width](alp-photon-pp-width.md) records; the numerical algorithm is
-documented in [photon-pp-gauss-legendre-quadrature.md](photon-pp-gauss-legendre-quadrature.md).
+width conventions are given in the [amplitude](alp-photon-pp-amplitude.md),
+[WZW contact](wzw-alp-photon-pp-amplitude.md), and [width](alp-photon-pp-width.md)
+records; the numerical algorithm is documented in
+[photon-pp-gauss-legendre-quadrature.md](photon-pp-gauss-legendre-quadrature.md).
 No external literature input was consulted.
 
 The coupling object is the fixture already used by the production quadrature
@@ -34,18 +37,18 @@ the cProfile hotspots, counts vectorized grid points and adaptive fallback
 calls, and lists the prepared pole terms. Reproduce with:
 
 ```text
-.venv/bin/python -m scripts.profile_photon_pp_gauss_legendre --repeats 7
+/Users/dantooine/miniforge3/envs/alpfil/bin/python -m scripts.profile_photon_pp_gauss_legendre --repeats 7
 ```
 
 # Results
 
-On 2026-10-22, the median times were $10.80$ ms for $\gamma\pi^+\pi^-$ and
-$16.84$ ms for $\gamma K^+K^-$, a ratio of $1.56$. The width values were
-$8.1151\times10^{-12}$ GeV and $1.2170\times10^{-10}$ GeV, respectively.
+On 2026-12-21, the median times were $9.47$ ms for $\gamma\pi^+\pi^-$ and
+$11.46$ ms for $\gamma K^+K^-$, a ratio of $1.21$. The width values were
+$4.7006\times10^{-12}$ GeV and $1.1922\times10^{-10}$ GeV, respectively.
 Both channels converged using quadrature orders 16 and 32, with no adaptive
 fallback. The pion calculation evaluated 70,400 vectorized Dalitz points; the
 kaon calculation evaluated 98,560, a factor of $1.40$. The profiled Python
-call totals were similar (3,623 for pions and 3,643 for kaons), since most
+call totals were similar (3,596 for pions and 3,616 for kaons), since most
 pointwise work is performed by NumPy array operations.
 
 The pion amplitude has three broad $\rho$ pole terms. The kaon amplitude has

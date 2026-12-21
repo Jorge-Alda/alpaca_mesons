@@ -2,7 +2,7 @@
 title: Odd vector-exchange amplitude for an ALP to a photon and two pseudoscalars
 status: derived
 created: 2026-10-22
-updated: 2026-10-22
+updated: 2026-12-21
 bibtex_keys: [Alda:2026nrd, Ecker:1988te, Ecker:1989yg, Ruiz-Femenia:2003jdx]
 provenance: analytical-derivation
 ---
@@ -111,7 +111,7 @@ the result is
 $$
 \begin{aligned}
 \mathcal A_{\gamma PP}={}&\sum_{T_R}\Bigg[
--\frac{G_V\,\mathcal H_R(a;s)
++\frac{G_V\,\mathcal H_R(a;s)
 \operatorname{tr}(T_R[\lambda_1^\dagger,\lambda_2^\dagger])}
 {\sqrt2 f_\pi^2(s-M_R^2+i0)}\\
 &+\frac{\sqrt2G_V\,\mathcal H_R(P_2;t)
@@ -134,9 +134,17 @@ propagator prescription throughout the amplitude.
 # Checks and limitations
 
 The derivation obtains the stationary response
-$r_i=\sqrt2eR_iF_\gamma/M_i^2$, verifies the photon Ward identity for the
-operator contractions, checks the four original-fit coefficient null
-directions, and tests the charged pion/kaon $c_4$ mass-difference structure.
+$r_i=\sqrt2eR_iF_\gamma/M_i^2$, verifies the $(+, +, -)$ relative channel signs
+from the outgoing ($+i p_1, +i p_2$) and incoming ($-i p_a$) Fourier phases in
+the even $G_V$ commutator $[u_\mu, u_\nu]$ (correcting an earlier opposite
+$s$-channel sign), verifies exact $s \leftrightarrow t \leftrightarrow u$
+crossing symmetry of chiral-limit $\pi^0 \to \gamma\pi^+\pi^-$ against
+$\mathcal A_{\mathrm{WZW}}(\pi^0) = -N_c e / (12\pi^2 f_\pi^3)$, verifies the
+photon Ward identity for the operator contractions, checks the four
+original-fit coefficient null directions, and tests the charged pion/kaon
+$c_4$ mass-difference structure. All eight automated tests in
+[`scripts/derive_alp_photon_two_pseudoscalar.py`](../../../scripts/derive_alp_photon_two_pseudoscalar.py)
+pass.
 The four fit-null projections vanish at $q_\gamma^2=0$ in this retained
 amplitude. These are symbolic checks of the stated tree truncation, not a
 complete higher-order uncertainty analysis. Widths, loops, rescattering,

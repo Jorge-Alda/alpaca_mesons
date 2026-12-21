@@ -2,7 +2,7 @@
 title: Strong tree amplitude for an ALP to a narrow vector and two pseudoscalars
 status: derived
 created: 2026-10-21
-updated: 2026-10-22
+updated: 2026-12-21
 bibtex_keys: [Alda:2026nrd, Ecker:1988te, Ecker:1989yg, Ruiz-Femenia:2003jdx]
 provenance: analytical-derivation
 ---
@@ -54,6 +54,32 @@ particular, the corrected outgoing-meson source reverses the crossed
 $d_2$ terms; the ALP source is unchanged. The detailed Appendix A derivation
 is in [chi-minus-meson-source-convention.md](../shared/chi-minus-meson-source-convention.md).
 
+**First-principles channel-sign audit (2026-12-21):** A full Wick-contraction
+derivation using the $6\times 6$ antisymmetric-tensor propagator $iK(q)^{-1}$
+inverted from $\mathcal L_{\rm kin}^V$, explicit incoming ($-ip_a$) versus
+outgoing ($+ip_1,+ip_2,+ik$) Fourier phases, the external vector matrix element
+$\langle V(k,\varepsilon_V)|V_{\mu\nu}(0)|0\rangle
+=(i/m_V)(k_\mu\varepsilon_{V,\nu}^*-k_\nu\varepsilon_{V,\mu}^*)$, and
+24-permutation Levi-Civita contractions of $\mathcal L_{\rm even}(V)+\mathcal L_{\rm odd}(VV)$
+establishes the relative channel signs $(+1,+1,-1)$ for the $(s,t,u)$ exchanges
+below. An earlier version carried an erroneous minus sign in the $s$-channel
+prefactor from omitting the outgoing internal-momentum reversal
+$q_{R,{\rm out}}=-(k+p_2),-(k+p_1)$ at the crossed odd vertices relative to
+$q_{R,{\rm out}}=+(p_1+p_2)$ in the $s$-channel. Substituting an incoming
+$\pi^0$ ($\mathcal U_a=-\lambda_{\pi^0}/f_\pi$,
+$\mathcal Y_a=+\{\lambda_{\pi^0},\chi\}/f_\pi$, $m_a=m_\pi$) in the
+isospin-symmetric, ideal-$\omega$, degenerate-$M_\rho$ limit confirms exact
+$s\leftrightarrow t\leftrightarrow u$ crossing symmetry:
+$$
+\mathcal M_{\rm odd}(\pi^0\to\omega\pi^+\pi^-)
+=\epsilon_{\mu\nu\rho\sigma}\varepsilon_\omega^\mu p_1^\nu p_2^\rho k^\sigma
+\,\frac{8G_V}{f_\pi^3m_\omega}
+\sum_{r^2\in\{s,t,u\}}
+\frac{d_1m_\pi^2+8d_2m_\pi^2+d_3(m_\omega^2-m_\pi^2+r^2)}{r^2-M_\rho^2},
+$$
+in exact agreement with a direct first-principles Wick contraction of
+$\omega\to\pi^+\pi^-\pi^0$ in all three channels.
+
 The executable calculation is
 [`scripts/derive_alp_vector_two_pseudoscalar.py`](../../../scripts/derive_alp_vector_two_pseudoscalar.py):
 
@@ -63,8 +89,10 @@ The executable calculation is
 
 It derives the two-vector odd numerator, inverts the six-component
 antisymmetric-tensor Hessian on the $VPP$ current, reduces all three odd
-exchange contractions to one Lorentz tensor, derives the even scalar-source
-exchange vertices, and checks the fit-null projections. Inputs are the
+exchange contractions to one Lorentz tensor, verifies the three-channel signs
+from first principles and via $\omega\to\pi^+\pi^-\pi^0$ crossing symmetry,
+derives the even scalar-source exchange vertices, and checks the fit-null
+projections. Inputs are the
 [no-mixing $aVV$ record](../../rcht/odd-parity/alp-vv-amplitude.md),
 [the Alda:2026nrd-normalized $VPP$ and $VPa$ vertices](../../rcht/foundations/rcht-vpp-vpa-photon-pa-expansion.md),
 [the original odd-operator fit](../../rcht/odd-parity/odd-preliminary-fit.md),
@@ -103,7 +131,7 @@ $$
 \epsilon_{\mu\nu\rho\sigma}
 \varepsilon_V^\mu p_1^\nu p_2^\rho k^\sigma
 \sum_{T_R}\Bigg[
--\frac{G_V\,\mathcal N_R(a;s)
++\frac{G_V\,\mathcal N_R(a;s)
 \operatorname{tr}(T_R[\lambda_1^\dagger,\lambda_2^\dagger])}
 {\sqrt2f_\pi^2m_V(s-M_R^2)}\\
 &\quad+\frac{\sqrt2G_V\,\mathcal N_R(P_2;t)

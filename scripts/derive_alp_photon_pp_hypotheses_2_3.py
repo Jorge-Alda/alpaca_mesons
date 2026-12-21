@@ -956,7 +956,7 @@ class PhotonPPHypotheses23Tests(unittest.TestCase):
                 self.assertEqual(norm_trig_h3(pole_ours_h3[m_k] - pole_kampf_h3[m_k]), 0)
 
     def test_2_legacy_vector_only_agreement_and_s_channel_sign_audit(self):
-        """Verify exact H_R and t,u-channel agreement with derive_alp_photon_two_pseudoscalar.py and flag s-channel sign."""
+        """Verify exact H_R and all three s,t,u-channel amplitudes against derive_alp_photon_two_pseudoscalar.py."""
         legacy = legacy_photon_pp.derive()
         c_leg = legacy["coefficients"][:7]
         d_leg = legacy["coefficients"][7:]
@@ -1039,7 +1039,7 @@ class PhotonPPHypotheses23Tests(unittest.TestCase):
                 )
                 self.assertEqual(sp.expand(H_ours_lim - H_leg), 0)
 
-            # 2. Exact agreement on t- and u-channel amplitudes; exact opposite sign on s-channel!
+            # 2. Exact agreement on all three s-, t-, and u-channel amplitudes
             ex_leg_s = legacy["exchanges"][0].xreplace(trace_vals).subs(leg_subs)
             ex_leg_t = legacy["exchanges"][1].xreplace(trace_vals).subs(leg_subs)
             ex_leg_u = legacy["exchanges"][2].xreplace(trace_vals).subs(leg_subs)
@@ -1053,7 +1053,7 @@ class PhotonPPHypotheses23Tests(unittest.TestCase):
 
             self.assertEqual(sp.expand((ex_ours_t - ex_leg_t) * (t_inv - M_R**2)), 0)
             self.assertEqual(sp.expand((ex_ours_u - ex_leg_u) * (u_inv - M_R**2)), 0)
-            self.assertEqual(sp.expand((ex_ours_s + ex_leg_s) * (s_inv - M_R**2)), 0)
+            self.assertEqual(sp.expand((ex_ours_s - ex_leg_s) * (s_inv - M_R**2)), 0)
 
         # 3. Verify first-principles derivation checks (6x6 tensor propagators & pion EM form factor)
         fp = derive_first_principles_three_channel_signs()
