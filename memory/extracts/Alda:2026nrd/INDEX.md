@@ -2,7 +2,7 @@
 title: Alda:2026nrd literature extract index
 status: literature
 created: 2026-10-01
-updated: 2026-10-22
+updated: 2026-12-24
 bibtex_keys: [Alda:2026nrd]
 provenance: literature
 ---
@@ -17,3 +17,4 @@ Source-specific literature extracts for BibTeX key `Alda:2026nrd`.
 
 - [neutral-meson-generators.md](neutral-meson-generators.md) — arXiv-v1 mass-diagonalization appendix generators, normalization and fitted spurion inputs.
 - [lo-topological-action.md](lo-topological-action.md) — arXiv-v1 leading meson/topological action and invariant used for the independent-source EOM audit.
+- [alp-meson-mixing-parametrisation-dependence.md](alp-meson-mixing-parametrisation-dependence.md) — parametrisation dependence of the mesonic ALP components and domain of validity.

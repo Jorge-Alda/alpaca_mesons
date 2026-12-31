@@ -1,0 +1,14 @@
+# LHCb:2023iyw: pp -> etaprime + X, sqrt(s) = 13 TeV, two overlapping rapidity windows (column y_low, y_high).
+# value, stat, syst: dsigma/dpT in mb/GeV, integrated over the unit-wide rapidity window (numerically d2sigma/dpT dy).
+# E d3sigma/dp3 = value / (2 pi pT * 1). Branching ratios divided out. Syst approximately fully correlated in pT.
+# pt_centre is the arithmetic bin midpoint (not a source quantity). pT in GeV.
+# Not on HEPData: transcribed from the arXiv:2310.17326v2 source, appendix table tab:etap_xsec_pp6500. DOI of paper: 10.1103/PhysRevC.109.024907.
+y_low,y_high,pt_low,pt_centre,pt_high,value,stat,syst
+2.5,3.5,3,3.5,4,0.057,0.009,0.015
+2.5,3.5,4,4.5,5,0.0205,0.0023,0.0058
+2.5,3.5,5,6,7,0.0065,0.0005,0.0013
+2.5,3.5,7,8.5,10,0.00161,0.00016,0.00041
+3,4,3,3.5,4,0.04,0.006,0.011
+3,4,4,4.5,5,0.0151,0.0015,0.0053
+3,4,5,6,7,0.00433,0.00039,0.00092
+3,4,7,8.5,10,0.00091,0.00012,0.00021

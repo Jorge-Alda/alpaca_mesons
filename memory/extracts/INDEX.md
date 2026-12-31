@@ -2,7 +2,7 @@
 title: Literature extracts index
 status: literature
 created: 2026-10-01
-updated: 2026-12-20
+updated: 2026-12-31
 bibtex_keys: []
 provenance: literature
 ---
@@ -93,3 +93,24 @@ Each child folder is a source-specific extract collection; see its files for the
 - [Caputo:2022mah](Caputo:2022mah/INDEX.md) — low-energy supernova calorimetry for radiative particle decays.
 - [Ghosh:2025brn](Ghosh:2025brn/INDEX.md) — heavy-ALP production and trapping in short-GRB fireballs.
 - [Reynoso:2017mal](Reynoso:2017mal/INDEX.md) — heavy-ALP production, escape and decay in GRB accretion disks.
+- [Kyselov:2025uez](Kyselov:2025uez/INDEX.md) — new-particle production through meson mixing in hadronisation and decays.
+- [Jerhot:2022chi](Jerhot:2022chi/INDEX.md) — ALP production and sensitivity simulation for beam dumps.
+- [Kelly:2020dda](Kelly:2020dda/INDEX.md) — ALP production at the DUNE near detector.
+- [DallaValleGarcia:2023xhh](DallaValleGarcia:2023xhh/INDEX.md) — ALPs with universal fermion couplings.
+- [Blinov:2021say](Blinov:2021say/INDEX.md) — ALP searches at a 120 GeV fixed-target experiment.
+- [CODEX-b:2019jve](CODEX-b:2019jve/INDEX.md) — long-lived particle production at the LHC for CODEX-b.
+- [Hook:2019qoh](Hook:2019qoh/INDEX.md) — GeV-scale axion searches at the LHC main detectors.
+- [CidVidal:2018blh](CidVidal:2018blh/INDEX.md) — ALP searches at flavor experiments.
+- [FASER:2018eoc](FASER:2018eoc/INDEX.md) — long-lived particle searches in the forward LHC region.
+- [Co:2022bqq](Co:2022bqq/INDEX.md) — heavy QCD axion searches in dimuon final states.
+- [Chakraborty:2021wda](Chakraborty:2021wda/INDEX.md) — heavy QCD axion in flavour-changing B decays.
+- [ALICE:2024vgi](ALICE:2024vgi/INDEX.md) — measured eta production in pp at 13 TeV.
+- [ALICE:2017ryd](ALICE:2017ryd/INDEX.md) — measured eta production in pp at 8 TeV.
+- [LHCb:2023iyw](LHCb:2023iyw/INDEX.md) — measured eta and eta-prime production at forward rapidity at the LHC.
+- [Glimos:2026zko](Glimos:2026zko/INDEX.md) — measured midrapidity eta-prime production in pp at 13 TeV (PhD thesis).
+- [Piparo:2023yam](Piparo:2023yam/INDEX.md) — measured forward eta production at the LHC.
+- [LHCf:2015rcj](LHCf:2015rcj/INDEX.md) — measured forward pi0 production at the LHC.
+- [Fieg:2023kld](Fieg:2023kld/INDEX.md) — event-generator tune for forward particle production.
+- [Foroughi-Abari:2024xlj](Foroughi-Abari:2024xlj/INDEX.md) — new-particle production in proton bremsstrahlung.
+- [FASER:2024bbl](FASER:2024bbl/INDEX.md) — FASER search for new particles decaying to photons.
+- [Forward meson data availability](forward-meson-data-availability.md) — which forward meson yields at the LHC are measured.

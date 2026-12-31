@@ -2,13 +2,14 @@
 title: Shared ALP decay memory index
 status: mixed
 created: 2026-10-22
-updated: 2026-11-03
+updated: 2026-12-21
 bibtex_keys: []
 provenance: assumption
 ---
 
 # Shared ALP decay records
 
+- [alp-six-process-amplitudes.md](alp-six-process-amplitudes.md) — Complete tree-level LO-ChPT, WZW, odd-parity RChT (Hypotheses 2 and 3), and even-parity $G_V$ amplitudes for $a\to\gamma\gamma$, $a\to3\pi$, $a\to\eta\pi\pi$, $a\to\gamma\pi\pi$, $a\to\gamma\ell^+\ell^-$, and $\eta\to\pi\pi a$.
 - [chi-minus-meson-source-convention.md](chi-minus-meson-source-convention.md) — Appendix A derivation of the outgoing-meson $i\chi_-$ source sign.
 - [finite-alp-meson-mixing.md](finite-alp-meson-mixing.md) — Exact quadratic mixing, pole eigenvectors and coherent one-ALP amplitudes without expanding in $f_\pi/f_a$.
 - [higher-order-alp-quark-bilinears.md](higher-order-alp-quark-bilinears.md) — Higher-order derivatives of the leading mass and kinetic-current sources under finite chiral transformations.

@@ -1,0 +1,22 @@
+# Glimos:2026zko Table C.3: pp -> eta' + X, sqrt(s) = 13 TeV, |y|<0.85.
+# value, stat, syst: E d3sigma/dp3 in pb GeV^-2 c^3. d2sigma/(dpT dy) = 2 pi pT * value.
+# Norm. uncertainty 1.58% not included. See the extract for unresolved inconsistencies in the thesis' stated branching ratio and rapidity width.
+# PhD thesis result (not an ALICE journal publication). pt_centre is the arithmetic bin midpoint; the thesis shifts its plotted points by an unlisted amount. pT in GeV/c.
+# No HEPData record found; from the thesis PDF.
+pt_low,pt_centre,pt_high,value,stat,syst
+5,5.5,6,258847,51363,88071.8
+6,6.5,7,108788,22532.7,33274.3
+7,7.5,8,53271.7,6931.26,9440.06
+8,9,10,21209.7,2040.14,3363.59
+10,11,12,7355.68,530.216,965.929
+12,13,14,3127.18,156.132,523.388
+14,15,16,1327.63,82.7188,218.224
+16,17,18,548.363,30.9828,68.9361
+18,19,20,276.116,17.0362,32.8426
+20,21,22,178.173,10.5247,20.7412
+22,23,24,100.424,6.47384,15.4674
+24,25,26,67.3802,4.69571,10.2192
+26,28,30,31.6272,2.5079,3.65725
+30,32.5,35,11.0041,1.16537,1.43093
+35,37.5,40,5.28319,0.647445,0.96608
+40,45,50,1.9052,0.293249,0.53034

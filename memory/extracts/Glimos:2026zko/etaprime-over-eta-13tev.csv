@@ -1,0 +1,20 @@
+# Glimos:2026zko Table C.5: pp, sqrt(s) = 13 TeV, |y|<0.85 eta' over ALICE:2024vgi spectrum.
+# value, stat, syst dimensionless.
+# PhD thesis result (not an ALICE journal publication). pt_centre is the arithmetic bin midpoint; the thesis shifts its plotted points by an unlisted amount. pT in GeV/c.
+# No HEPData record found; from the thesis PDF.
+pt_low,pt_centre,pt_high,value,stat,syst
+5,5.5,6,0.3089,0.0391,0.1096
+6,6.5,7,0.4002,0.0419,0.1145
+7,7.5,8,0.3184,0.0261,0.048
+8,9,10,0.3347,0.0227,0.0477
+10,11,12,0.4151,0.0137,0.0592
+12,13,14,0.4514,0.0099,0.0623
+14,15,16,0.4562,0.0115,0.0635
+16,17,18,0.3726,0.012,0.0569
+18,19,20,0.3495,0.0154,0.0503
+20,21,22,0.4281,0.0089,0.0558
+22,23,24,0.4113,0.0114,0.0537
+24,25,26,0.4507,0.0139,0.0608
+26,28,30,0.4099,0.0151,0.056
+30,32.5,35,0.3317,0.0194,0.048
+35,37.5,40,0.3568,0.0275,0.072
